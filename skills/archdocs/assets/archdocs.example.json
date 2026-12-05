@@ -1,0 +1,79 @@
+{
+  "title": "Orders platform architecture",
+  "services": [
+    {
+      "alias": "orders-api",
+      "path": "../orders-api",
+      "url": "https://github.com/acme/orders-api",
+      "ref": "origin/main",
+      "pin": ""
+    },
+    {
+      "alias": "orders-web",
+      "path": "../orders-web",
+      "url": "https://github.com/acme/orders-web",
+      "ref": "origin/main",
+      "pin": ""
+    }
+  ],
+  "sources": [
+    {
+      "type": "confluence",
+      "label": "ENG space",
+      "pages": [
+        "https://acme.atlassian.net/wiki/spaces/ENG/pages/123"
+      ]
+    },
+    {
+      "type": "folder",
+      "label": "Client requirements",
+      "path": "../requirements"
+    },
+    {
+      "type": "jira",
+      "label": "Tickets",
+      "url": "https://acme.atlassian.net/browse/{id}",
+      "pattern": "ORD-\\d+"
+    }
+  ],
+  "folders": [
+    "brief",
+    "constraints",
+    "context",
+    "building-blocks",
+    "runtime",
+    "deployment",
+    "concepts",
+    "adr",
+    "quality",
+    "gaps",
+    "operations",
+    "onboarding",
+    "api"
+  ],
+  "generated": {
+    "api": "Regenerate from each service's OpenAPI output at release"
+  },
+  "ids": [
+    {
+      "name": "ADR",
+      "pattern": "ADR-\\d{4}"
+    },
+    {
+      "name": "Gap",
+      "pattern": "GAP-\\d{2,3}"
+    },
+    {
+      "name": "Jira",
+      "pattern": "ORD-\\d+",
+      "url": "https://acme.atlassian.net/browse/{id}"
+    }
+  ],
+  "retired_ids": [],
+  "restricted": "",
+  "publish": {
+    "target": "none",
+    "dest": ""
+  },
+  "secret_patterns": []
+}
