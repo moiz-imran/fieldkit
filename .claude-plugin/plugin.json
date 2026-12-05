@@ -1,0 +1,10 @@
+{
+  "name": "fieldkit",
+  "description": "Agent skills for code review, architecture docs, doc sites, spec writing and talk decks.",
+  "version": "1.0.0",
+  "author": { "name": "Moiz Imran", "url": "https://github.com/moiz-imran" },
+  "license": "MIT",
+  "homepage": "https://github.com/moiz-imran/fieldkit",
+  "repository": "https://github.com/moiz-imran/fieldkit",
+  "keywords": ["skills", "code-review", "documentation", "arc42", "specs", "presentation"]
+}

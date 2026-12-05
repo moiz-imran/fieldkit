@@ -11,6 +11,13 @@ cd fieldkit && ./install.sh
 
 `install.sh` symlinks each skill into `~/.claude/skills/` and `~/.agents/skills/`. Re-run it after you pull or add a skill. If a real folder with the same name is already there, the script skips it and tells you.
 
+In Claude Code, you can install it as a plugin instead:
+
+```
+/plugin marketplace add moiz-imran/fieldkit
+/plugin install fieldkit@fieldkit
+```
+
 To use one skill without the others, copy its folder from `skills/` into your agent's skills folder.
 
 ## Skills
@@ -29,6 +36,12 @@ Use `docsite` to see what docs a project already has. Use `archdocs` to write th
 | Skill | What it does |
 |---|---|
 | [`spec-writing`](skills/spec-writing/SKILL.md) | Writes specs, briefs, prompts and tickets in controlled technical English, after the ASD-STE100 standard. The goal is text that an agent or a non-native reader cannot misread. |
+
+### Talks
+
+| Skill | What it does |
+|---|---|
+| [`talk-deck`](skills/talk-deck/SKILL.md) | Designs and builds an animated talk as a static web deck. Each talk gets its own visual world, with one movement per click, a presenter view, speaker notes, cues and a Play mode. It works in stages: outline, concept, storyboard, then build. `share_build.py` makes a copy with the notes removed, for sharing. See [a deck built with it](https://moiz-imran.github.io/agent-workflow/deck/). |
 
 ### Code review
 

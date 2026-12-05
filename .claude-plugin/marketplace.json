@@ -1,0 +1,8 @@
+{
+  "name": "fieldkit",
+  "description": "Agent skills for code review, architecture docs, doc sites, spec writing and talk decks.",
+  "owner": { "name": "Moiz Imran", "url": "https://github.com/moiz-imran" },
+  "plugins": [
+    { "name": "fieldkit", "source": "./", "description": "Agent skills for code review, architecture docs, doc sites, spec writing and talk decks." }
+  ]
+}
