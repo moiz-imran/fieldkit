@@ -50,7 +50,7 @@ For the full loop, where one model builds, a fresh model reviews each round, and
 
 - Code links work for GitHub, GitLab and Bitbucket.
 - `init` writes a GitHub Actions workflow. On another CI system, run `python3 -I archdocs/scripts/archdocs.py check --docs-only` on each pull request.
-- The folder layout is an adapted [arc42](https://arc42.org): `brief`, `constraints`, `context`, `building-blocks`, `runtime`, `deployment`, `concepts`, `adr`, `quality`, `gaps`, `operations`, `onboarding`, `api`, plus `glossary.md`. Drop a folder only when it does not apply, and record why.
+- The folder layout is the 12 sections of [arc42](https://arc42.org), one folder each, from `01-introduction-and-goals` to `12-glossary`. Drop a section only when it does not apply, and record why.
 
 **cross-review**
 

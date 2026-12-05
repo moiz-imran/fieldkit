@@ -20,22 +20,22 @@ with tempfile.TemporaryDirectory() as t:
     assert run("check", "--docs-only", "--dir", str(d)).returncode == 0  # CI: no pins or repos needed
     assert (d / "archdocs/scripts/archdocs.py").exists() and (d / ".github/workflows/docs-check.yml").exists()
     assert run("pin", "--dir", str(d)).returncode == 0
-    (d / "building-blocks/index.md").write_text("# Blocks\n\nCancel is orders-api:svc.py:3-4 and `orders-api:svc.py cancel_order`.\n")
-    (d / "gaps/index.md").write_text("# Gaps\n\n| ID | Gap |\n|---|---|\n| GAP-01 | x |\n")
+    (d / "05-building-block-view/index.md").write_text("# Blocks\n\nCancel is orders-api:svc.py:3-4 and `orders-api:svc.py cancel_order`.\n")
+    (d / "11-risks-and-technical-debt/index.md").write_text("# Risks\n\n| ID | Risk |\n|---|---|\n| RISK-01 | x |\n")
     r = run("check", "--dir", str(d)); assert r.returncode == 0, r.stdout
     # failures: bad line, duplicate gap, secret, broken link
-    (d / "quality/index.md").write_text("# Q\n\norders-api:svc.py:2 [x](nope.md)\n\n| GAP-01 | dup |\n\nkey AKIAABCDEFGHIJKLMNOP\n")
+    (d / "10-quality-requirements/index.md").write_text("# Q\n\norders-api:svc.py:2 [x](nope.md)\n\n| RISK-01 | dup |\n\nkey AKIAABCDEFGHIJKLMNOP\n")
     out = run("check", "--dir", str(d)).stdout
-    for want in ("blank line", "nope.md", "GAP-01 defined 2", "secret"):
+    for want in ("blank line", "nope.md", "RISK-01 defined 2", "secret"):
         assert want in out, (want, out)
     out = run("check", "--docs-only", "--dir", str(d)).stdout
     assert "blank line" not in out and "nope.md" in out, out
-    (d / "quality/index.md").write_text("# Q\n\nEmpty because: no targets agreed.\n")
+    (d / "10-quality-requirements/index.md").write_text("# Q\n\nEmpty because: no targets agreed.\n")
     # code moves down two lines; repin follows it
     (svc / "svc.py").write_text("import os\nimport re\nimport sys\n\ndef cancel_order(o):\n    return o\n")
     sh("git", "-c", "user.email=a@b", "-c", "user.name=a", "commit", "-qam", "2", cwd=svc)
     r = run("repin", "--dir", str(d), "--write"); assert r.returncode == 0, r.stderr
-    assert "orders-api:svc.py:5-6" in (d / "building-blocks/index.md").read_text(), r.stdout
+    assert "orders-api:svc.py:5-6" in (d / "05-building-block-view/index.md").read_text(), r.stdout
     assert run("check", "--dir", str(d)).returncode == 0
     r = run("build", "--dir", str(d)); assert r.returncode == 0, r.stdout + r.stderr
     html = "".join(p.read_text() for p in (d / "site").rglob("*.html"))
@@ -43,6 +43,8 @@ with tempfile.TemporaryDirectory() as t:
     assert "<code>orders-api:svc.py:5-6</code></a>" in html  # code span inside the link renders
     site = d / "site"
     assert not (site / "_health").exists() and not (site / "README.html").exists()
-    assert (site / "building-blocks/index.html").exists() and "What the system does" in (site / "index.html").read_text()
+    assert (site / "05-building-block-view/index.html").exists() and "Requirements overview" in (site / "index.html").read_text()
     assert (d / "archdocs.json").exists() and not (site / "archdocs.json").exists()
+    nav = (site / "assets/nav.js").read_text()
+    assert "1. Introduction and goals" in nav and "12. Glossary" in nav and nav.count("12. Glossary") == 1
 print("ok")

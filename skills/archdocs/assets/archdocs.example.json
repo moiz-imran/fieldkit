@@ -37,22 +37,21 @@
     }
   ],
   "folders": [
-    "brief",
-    "constraints",
-    "context",
-    "building-blocks",
-    "runtime",
-    "deployment",
-    "concepts",
-    "adr",
-    "quality",
-    "gaps",
-    "operations",
-    "onboarding",
-    "api"
+    "01-introduction-and-goals",
+    "02-architecture-constraints",
+    "03-context-and-scope",
+    "04-solution-strategy",
+    "05-building-block-view",
+    "06-runtime-view",
+    "07-deployment-view",
+    "08-crosscutting-concepts",
+    "09-architecture-decisions",
+    "10-quality-requirements",
+    "11-risks-and-technical-debt",
+    "12-glossary"
   ],
   "generated": {
-    "api": "Regenerate from each service's OpenAPI output at release"
+    "05-building-block-view/api": "Regenerate from each service's OpenAPI output at release"
   },
   "ids": [
     {
@@ -60,8 +59,8 @@
       "pattern": "ADR-\\d{4}"
     },
     {
-      "name": "Gap",
-      "pattern": "GAP-\\d{2,3}"
+      "name": "Risk",
+      "pattern": "RISK-\\d{2,3}"
     },
     {
       "name": "Jira",

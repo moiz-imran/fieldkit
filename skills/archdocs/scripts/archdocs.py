@@ -1,4 +1,4 @@
-"""Scaffold, check, repin and build an architecture docs repo laid out per the archdocs standard (adapted arc42).
+"""Scaffold, check, repin and build an architecture docs repo laid out as the 12 arc42 sections.
 
 Everything is driven by archdocs.json at the docs repo root. Standard library only. Run with python3 -I.
 
@@ -12,21 +12,21 @@ import argparse, collections, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[1]
-FOLDERS = {  # folder -> what it holds; the standard's order
-    "brief": "What the system does, for whom, quality goals",
-    "constraints": "Client, legal, platform and tech constraints",
-    "context": "Users, external systems, data in and out",
-    "building-blocks": "Services, modules, data stores, what calls what",
-    "runtime": "Key flows as sequence diagrams",
-    "deployment": "Environments, infrastructure, pipelines",
-    "concepts": "Auth, events, error handling, data model",
-    "adr": "One numbered file per decision",
-    "quality": "Measurable quality scenarios",
-    "gaps": "Gaps and risks with stable GAP IDs, severity, status, fix",
-    "operations": "Alarms, runbooks, on-call, config and secret names",
-    "onboarding": "Owners, access, local setup",
-    "api": "API reference generated from code",
+FOLDERS = {  # folder -> what it holds; the 12 arc42 sections in order (https://arc42.org)
+    "01-introduction-and-goals": "Requirements overview, the top quality goals and the stakeholders",
+    "02-architecture-constraints": "Technical, organizational and legal constraints, and conventions",
+    "03-context-and-scope": "Business and technical context: users, external systems, data in and out",
+    "04-solution-strategy": "The key technology and decomposition decisions, and how they meet the quality goals",
+    "05-building-block-view": "Systems, services and modules, their interfaces, and what calls what",
+    "06-runtime-view": "Key scenarios as sequence diagrams",
+    "07-deployment-view": "Environments, infrastructure, and which building block runs where",
+    "08-crosscutting-concepts": "Domain model, security, persistence, error handling, logging, operations",
+    "09-architecture-decisions": "One numbered ADR per important decision",
+    "10-quality-requirements": "Quality tree and measurable quality scenarios",
+    "11-risks-and-technical-debt": "Known risks and technical debt with stable RISK IDs, severity, status and fix",
+    "12-glossary": "Domain and technical terms",
 }
+ADRS, RISKS, GLOSSARY = "09-architecture-decisions", "11-risks-and-technical-debt", "12-glossary"
 SECRETS = [r"AKIA[0-9A-Z]{16}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----", r"\bgh[pousr]_[A-Za-z0-9]{36}\b",
            r"\bxox[baprs]-[A-Za-z0-9-]{10,}", r"(?i)\b(?:password|secret|api[_-]?key|token)\s*[:=]\s*['\"][^'\"\s]{8,}",
            r"\b\d{12}\b(?=.*\b(?:aws|account)\b)"]
@@ -50,7 +50,7 @@ def load(d):
         sys.exit(f"No {p}. Run: archdocs.py init --dir {d} --title ...")
     c = json.loads(p.read_text())
     c.setdefault("folders", list(FOLDERS))
-    c.setdefault("ids", [{"name": "ADR", "pattern": r"ADR-\d{4}"}, {"name": "Gap", "pattern": r"GAP-\d{2,3}"}])
+    c.setdefault("ids", [{"name": "ADR", "pattern": r"ADR-\d{4}"}, {"name": "Risk", "pattern": r"RISK-\d{2,3}"}])
     c["_svc"] = {s["alias"]: s for s in c.get("services", [])}
     c["_dir"] = d
     return c
@@ -114,15 +114,13 @@ def cmd_init(a):
         (d / f).mkdir(exist_ok=True)
         idx = d / f / "index.md"
         if not idx.exists():
-            head = {"adr": "ADRs", "api": "API"}.get(f, f.replace("-", " ").capitalize())
-            body = ("| ID | Gap | Severity | Status | Fix | Evidence |\n|---|---|---|---|---|---|\n" if f == "gaps"
-                    else "Empty because: not written yet.\n")
+            head = f.split("-", 1)[1].replace("-", " ").capitalize()
+            body = {RISKS: "| ID | Risk or debt | Severity | Status | Fix | Evidence |\n|---|---|---|---|---|---|\n",
+                    GLOSSARY: "| Term | Meaning |\n|---|---|\n"}.get(f, "Empty because: not written yet.\n")
             idx.write_text(f"# {head}\n\n{holds}.\n\n{body}")
-    for name, body in (("glossary.md", "# Glossary\n\n| Term | Meaning |\n|---|---|\n"),
-                       ("README.md", f"# {a.title}\n\nArchitecture docs. Config: `archdocs.json`. "
-                                     "Check: `python3 -I archdocs/scripts/archdocs.py check`.\n")):
-        if not (d / name).exists():
-            (d / name).write_text(body)
+    if not (d / "README.md").exists():
+        (d / "README.md").write_text(f"# {a.title}\n\nArchitecture docs (arc42). Config: `archdocs.json`. "
+                                     "Check: `python3 -I archdocs/scripts/archdocs.py check`.\n")
     if not (d / "archdocs").exists():  # the skill travels with the repo, so CI and teammates need nothing installed
         shutil.copytree(SKILL, d / "archdocs", ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
     wf = d / ".github/workflows/docs-check.yml"
@@ -244,8 +242,6 @@ def cmd_check(a):
         p = d / f
         if not (p.is_dir() and any(p.glob("*.md"))) and not p.with_suffix(".md").exists():
             bad.append(("structure", f, "required folder missing or has no page"))
-    if not (d / "glossary.md").exists():
-        bad.append(("structure", "glossary.md", "missing"))
     code = not a.docs_only  # docs-only: CI without the service repos
     for al, s in c["_svc"].items():
         if code and not s.get("pin"):
@@ -276,7 +272,7 @@ def cmd_check(a):
             t = m[1]
             if not re.match(r"^[a-z]+:", t) and not (fp.parent / t).resolve().exists():
                 bad.append(("link", rel, f"{t}: not found"))
-        if rel.startswith("adr/"):
+        if rel.startswith(ADRS + "/"):
             mm = re.match(r"(\d{4})-", fp.name)
             if mm:
                 defined[f"ADR-{mm[1]}"].append(rel)

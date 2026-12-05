@@ -510,8 +510,8 @@ class Site:
                     self.docs.append(Doc(rel, f.read_text(encoding="utf-8")))
                 else:
                     self.files.add(rel)
-        for d in self.docs:  # brief/index.md is the home page
-            if d.rel == "brief/index.md":
+        for d in self.docs:  # the introduction is the home page
+            if d.rel == "01-introduction-and-goals/index.md":
                 d.out = "index.html"
         self.by_rel = {d.rel: d for d in self.docs}
         self.idtypes = [dict(t, rx=re.compile(f"(?:{t['pattern']})")) for t in cfg.get("ids") or []]
@@ -530,7 +530,7 @@ class Site:
                 first = re.sub(r"[*`]", "", cells[0]).strip()
                 if not header and self.idre.fullmatch(first):
                     self.defs.setdefault(first, (d, first, plain(cells[1])[:160] if len(cells) > 1 else ""))
-        g = self.by_rel.get("glossary.md")
+        g = self.by_rel.get("12-glossary/index.md")
         self.terms = sorted(([plain(c[0]), plain(c[1])[:300], g.out] for c, _, h in g.rows
                              if not h and len(c) >= 2 and plain(c[0])), key=lambda t: t[0].lower()) if g else []
 
@@ -591,16 +591,12 @@ class Site:
                 if not n["c"]:
                     n.pop("c")
                 out.append(n)
-        if "glossary.md" in self.by_rel:
-            out.append({"t": "Glossary", "u": self.by_rel["glossary.md"].out})
         return out
 
 
-LABELS = {"adr": "ADRs", "api": "API"}
-
-
 def label(folder):
-    return LABELS.get(folder, humanize(folder))
+    m = re.match(r"(\d+)-(.+)", folder)  # "09-architecture-decisions" -> "9. Architecture decisions"
+    return f"{int(m[1])}. {humanize(m[2])}" if m else humanize(folder)
 
 
 def page_html(cfg, out, title, body, kicker="", toc="", built=""):

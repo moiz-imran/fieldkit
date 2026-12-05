@@ -1,6 +1,6 @@
 # archdocs
 
-An agent skill for writing and maintaining a project's architecture docs repo to the archdocs standard. It scaffolds the repo, writes and updates pages from the code, checks the docs in CI, keeps code citations pinned to commits, and builds a searchable static site.
+An agent skill for writing and maintaining a project's architecture docs repo in the [arc42](https://arc42.org) structure. It scaffolds the repo, writes and updates pages from the code, checks the docs in CI, keeps code citations pinned to commits, and builds a searchable static site.
 
 Python 3.9+, standard library only. Nothing else to install.
 
@@ -28,7 +28,7 @@ Each docs repo has an `archdocs.json` at its root. `init` writes one; `assets/ar
 
 - `services`: the repos to build on. Each one has an alias (the citation prefix), its local path, its browse URL, the branch that counts as current, and the pinned commit.
 - `sources`: Confluence pages, folders, Jira and client documents for the agent to read.
-- `folders`: the required folders. The default is the standard's thirteen plus `glossary.md`.
+- `folders`: the required folders. The default is the 12 arc42 sections, `01-introduction-and-goals` to `12-glossary`.
 - `ids`, `retired_ids`: ID patterns, and withdrawn IDs that must never come back.
 - `restricted`, `publish`, `secret_patterns`: a separate repo for sensitive detail, where the site goes, and extra secret checks.
 
