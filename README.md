@@ -76,6 +76,8 @@ For the full loop, where one model builds, a fresh model reviews each round, and
 
 ## Tests
 
+Agents that work on this repo should read [`AGENTS.md`](AGENTS.md) first.
+
 ```bash
 python3 -I skills/archdocs/tests/test_archdocs.py
 python3 -I skills/docsite/tests/test_docsite.py
