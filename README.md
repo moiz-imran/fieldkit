@@ -1,8 +1,20 @@
 # fieldkit
 
-Agent skills I use on real client projects. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
+Agent skills for code review, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
+
+[![CI](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml/badge.svg)](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/moiz-imran/fieldkit/badge)](https://scorecard.dev/viewer/?uri=github.com/moiz-imran/fieldkit)
+
+## Why
+
+I use these skills on real client projects. They hold the steps I want an agent to follow every time: cite the code, check the result with a script, and ask before posting anything. The skills are plain Markdown with small standard-library Python scripts, so you can read and change all of them.
 
 ## Install
+
+Pick one of three methods.
+
+**1. Symlink with `install.sh`** (Claude Code, Codex and other agents):
 
 ```bash
 git clone https://github.com/moiz-imran/fieldkit.git
@@ -11,14 +23,16 @@ cd fieldkit && ./install.sh
 
 `install.sh` symlinks each skill into `~/.claude/skills/` and `~/.agents/skills/`. Re-run it after you pull or add a skill. If a real folder with the same name is already there, the script skips it and tells you.
 
-In Claude Code, you can install it as a plugin instead:
+**2. Claude Code plugin.** Run these commands inside Claude Code:
 
 ```
 /plugin marketplace add moiz-imran/fieldkit
 /plugin install fieldkit@fieldkit
 ```
 
-To use one skill without the others, copy its folder from `skills/` into your agent's skills folder.
+**3. Copy one skill.** To use one skill without the others, copy its folder from `skills/` into your agent's skills folder, for example `~/.claude/skills/` or `~/.agents/skills/`.
+
+Then ask your agent for a task that a skill covers, for example "start the architecture docs for this project" for `archdocs`.
 
 ## Skills
 
@@ -51,13 +65,17 @@ Use `docsite` to see what docs a project already has. Use `archdocs` to write th
 
 For the full loop, where one model builds, a fresh model reviews each round, and scripts block the push until review is clean, see [agent-workflow](https://github.com/moiz-imran/agent-workflow).
 
-## Requirements
+## How it works and limits
+
+A skill is a folder with a `SKILL.md` file. The agent reads its `description` and loads the skill when a request matches. `archdocs`, `docsite` and `talk-deck` also ship scripts that the agent runs.
+
+### Requirements
 
 - Python 3.9 or later for the `archdocs` and `docsite` scripts. They use the standard library only.
 - The scripts read local files only and never use the network. Your agent gets the content: it clones repos and fetches Confluence or Drive pages with the tools you have connected. Without an agent, export or clone the content first.
 - `docsite` can't read Word, PDF, PowerPoint or Excel files itself. Your agent converts them with a document skill, or with `pandoc` or `markitdown`.
 
-## Notes per skill
+### Notes per skill
 
 **archdocs**
 
@@ -74,15 +92,20 @@ For the full loop, where one model builds, a fresh model reviews each round, and
 
 - Confluence is optional. A repo with a `README` and a `docs/` folder is enough.
 
-## Tests
+## Development
 
-Agents that work on this repo should read [`AGENTS.md`](AGENTS.md) first.
+Agents that work on this repo should read [`AGENTS.md`](AGENTS.md) first. [`CONTRIBUTING.md`](CONTRIBUTING.md) lists every check that CI runs. The main ones:
 
 ```bash
 python3 -I skills/archdocs/tests/test_archdocs.py
 python3 -I skills/docsite/tests/test_docsite.py
+python3 -I .github/scripts/check_content.py
 ```
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately as [SECURITY.md](SECURITY.md) describes.
 
 ## License
 
-MIT
+[MIT](LICENSE)

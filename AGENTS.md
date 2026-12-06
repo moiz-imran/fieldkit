@@ -19,6 +19,8 @@ fieldkit is a collection of agent skills (`skills/<name>/SKILL.md`) for code rev
 | `install.sh` | Symlinks each `skills/*/` folder into `~/.claude/skills/` and `~/.agents/skills/`. |
 | `.claude-plugin/plugin.json`, `marketplace.json` | Claude Code plugin and marketplace manifests. The plugin source is the repo root. |
 | `README.md` | User-facing install and skill list. |
+| `.github/` | CI and Scorecard workflows, Dependabot, issue and PR templates, `scripts/check_content.py` (skill front matter and relative link check). |
+| `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` | Contributor guide, vulnerability reporting, Contributor Covenant 2.1. |
 
 ## Commands
 
@@ -32,10 +34,14 @@ python3 -I skills/docsite/tests/test_docsite.py
 # Syntax check of every script
 python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/talk-deck/share_build.py
 
+# Skill front matter and relative links in tracked Markdown (prints "ok")
+python3 -I .github/scripts/check_content.py
+
 # Manifests and installer
 python3 -I -m json.tool .claude-plugin/plugin.json >/dev/null
 python3 -I -m json.tool .claude-plugin/marketplace.json >/dev/null
 bash -n install.sh
+shellcheck install.sh               # CI runs it; install locally if you change install.sh
 claude plugin validate .            # needs the Claude Code CLI
 
 # Script CLIs
@@ -79,10 +85,10 @@ None of these commands use the network, an API key or a paid API.
 
 Before you call work done:
 
-1. Both test scripts exit 0 and print `ok`.
+1. Both test scripts and `check_content.py` exit 0 and print `ok`.
 2. `py_compile` passes for every script you touched.
 3. If you changed `.claude-plugin/`, `json.tool` passes and `claude plugin validate .` passes.
-4. If you changed `install.sh`, `bash -n install.sh` passes.
+4. If you changed `install.sh`, `bash -n install.sh` and `shellcheck install.sh` pass. Test it only with a temp home: `HOME="$(mktemp -d)" ./install.sh`.
 5. If you changed a `SKILL.md`, its front matter still has `name` and `description`, and every path it names exists.
 6. `git status` shows no generated files.
 
