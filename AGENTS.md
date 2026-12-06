@@ -19,7 +19,8 @@ fieldkit is a collection of agent skills (`skills/<name>/SKILL.md`) for code rev
 | `install.sh` | Symlinks each `skills/*/` folder into `~/.claude/skills/` and `~/.agents/skills/`. |
 | `.claude-plugin/plugin.json`, `marketplace.json` | Claude Code plugin and marketplace manifests. The plugin source is the repo root. |
 | `README.md` | User-facing install and skill list. |
-| `.github/` | CI and Scorecard workflows, Dependabot, issue and PR templates, `scripts/check_content.py` (skill front matter and relative link check). |
+| `CHANGELOG.md`, `release-please-config.json`, `.release-please-manifest.json` | Release notes and release-please config. The release PR from release-please updates the changelog, the manifest and the plugin version. See "Releases" in `CONTRIBUTING.md`. |
+| `.github/` | CI, Scorecard, release and PR title workflows, Dependabot, issue and PR templates, `scripts/check_content.py` (skill front matter and relative link check). |
 | `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` | Contributor guide, vulnerability reporting, Contributor Covenant 2.1. |
 
 ## Commands
@@ -60,6 +61,7 @@ None of these commands use the network, an API key or a paid API.
 - Skill folder names are lowercase with hyphens and match the `name` in the `SKILL.md` front matter.
 - `SKILL.md` text is plain technical English with short sentences. See `skills/spec-writing/SKILL.md` for the style.
 - Commit messages and PR titles: Conventional Commits with a short lowercase subject (`feat: ...`, `fix(archdocs): ...`), then a body that says why. The squash commit takes the PR title, and release-please reads it to pick the next version.
+- Pick the PR type by what users get. `fix:` releases a patch, `feat:` a minor version, and `feat!:` or a `BREAKING CHANGE:` footer a major version. Use `docs:`, `test:`, `refactor:`, `ci:` or `chore:` for changes users do not get. These start no release. CI (`.github/workflows/pr-title.yml`) fails a PR whose title is not a Conventional Commit.
 
 ## Rules
 
