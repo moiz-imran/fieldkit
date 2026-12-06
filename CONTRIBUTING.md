@@ -36,7 +36,13 @@ Do not add third-party Python dependencies or network calls to the scripts.
 
 ## Commits
 
-Use [Conventional Commits](https://www.conventionalcommits.org): a short lowercase subject with a prefix such as `feat:`, `fix:`, `docs:` or the skill name (`archdocs: ...`). The body says why.
+Use [Conventional Commits](https://www.conventionalcommits.org): a short lowercase subject with a type such as `feat:`, `fix:` or `docs:`, and the skill name as the scope when one skill changes (`fix(archdocs): ...`). The body says why.
+
+PRs are squash-merged, so the PR title becomes the commit on `main`. CI fails a PR whose title is not a Conventional Commit.
+
+## Releases
+
+[release-please](https://github.com/googleapis/release-please) keeps a release PR open. Each merged `fix:` PR adds a patch release to it, `feat:` a minor release, and `feat!:` or a `BREAKING CHANGE:` footer a major release. The release PR updates `CHANGELOG.md` and `version` in `.claude-plugin/plugin.json`. Merging it tags the version and publishes the GitHub release.
 
 ## Review
 

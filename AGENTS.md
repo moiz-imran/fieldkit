@@ -59,7 +59,7 @@ None of these commands use the network, an API key or a paid API.
 - A skill's scripts find their own files from `Path(__file__)`, relative to the skill folder. The `archdocs`, `docsite` and `cross-review` `SKILL.md` files call that folder `SKILL`.
 - Skill folder names are lowercase with hyphens and match the `name` in the `SKILL.md` front matter.
 - `SKILL.md` text is plain technical English with short sentences. See `skills/spec-writing/SKILL.md` for the style.
-- Commit messages: a short lowercase subject, often with a prefix (`feat: ...`, `archdocs: ...`), then a body that says why.
+- Commit messages and PR titles: Conventional Commits with a short lowercase subject (`feat: ...`, `fix(archdocs): ...`), then a body that says why. The squash commit takes the PR title, and release-please reads it to pick the next version.
 
 ## Rules
 
@@ -70,7 +70,7 @@ None of these commands use the network, an API key or a paid API.
 - When you add, rename or remove a skill, update the skill tables in `README.md` and the plugin `description` and `keywords` if they list skills.
 - Do not commit `__pycache__/`, `.archdocs/` or `.docsite/` output. `.gitignore` covers them.
 - Do not run `install.sh` unless asked. It writes symlinks into the user's home folder.
-- Only the owner bumps `version` in `.claude-plugin/plugin.json`, tags releases or pushes.
+- Do not edit `version` in `.claude-plugin/plugin.json` or `CHANGELOG.md` by hand. The release PR from release-please updates both. Only the owner merges it or pushes.
 
 ## Test a skill change locally
 
