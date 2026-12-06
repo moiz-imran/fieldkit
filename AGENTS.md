@@ -1,0 +1,95 @@
+# AGENTS.md
+
+Instructions for agents that maintain this repo. They are not part of any skill.
+
+## What this is
+
+fieldkit is a collection of agent skills (`skills/<name>/SKILL.md`) for code review, architecture docs, doc sites, spec writing and talk decks. People install the skills into their own agents with `install.sh` or as a Claude Code plugin (`.claude-plugin/`). This repo has no app to run: the product is the skill folders.
+
+## Layout
+
+| Path | What it holds |
+|---|---|
+| `skills/<name>/SKILL.md` | The skill itself: YAML front matter (`name`, `description`) and the instructions an agent follows. |
+| `skills/archdocs/` | `scripts/archdocs.py` (CLI), `scripts/render.py` (site renderer), `assets/`, `tests/test_archdocs.py`, `README.md`. |
+| `skills/docsite/` | `scripts/docsite.py` (CLI), `assets/`, `references/`, `tests/test_docsite.py`. |
+| `skills/cross-review/` | `SKILL.md` and `references/backend.md`, `references/frontend.md` baselines. No scripts. |
+| `skills/spec-writing/` | `SKILL.md` only. |
+| `skills/talk-deck/` | `template/` (starter deck), `examples/thread-flow/` (a finished deck), `share_build.py` (strips speaker notes). |
+| `install.sh` | Symlinks each `skills/*/` folder into `~/.claude/skills/` and `~/.agents/skills/`. |
+| `.claude-plugin/plugin.json`, `marketplace.json` | Claude Code plugin and marketplace manifests. The plugin source is the repo root. |
+| `README.md` | User-facing install and skill list. |
+
+## Commands
+
+There is no install step, build, linter or type checker in this repo. Python 3.9 or later, standard library only.
+
+```bash
+# Tests (plain assert scripts, print "ok", exit 0 on success)
+python3 -I skills/archdocs/tests/test_archdocs.py
+python3 -I skills/docsite/tests/test_docsite.py
+
+# Syntax check of every script
+python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/talk-deck/share_build.py
+
+# Manifests and installer
+python3 -I -m json.tool .claude-plugin/plugin.json >/dev/null
+python3 -I -m json.tool .claude-plugin/marketplace.json >/dev/null
+bash -n install.sh
+claude plugin validate .            # needs the Claude Code CLI
+
+# Script CLIs
+python3 -I skills/archdocs/scripts/archdocs.py --help   # init, check, pin, repin, build
+python3 -I skills/docsite/scripts/docsite.py --help     # init, ingest, gaps, build, all
+python3 -I skills/talk-deck/share_build.py <deck-folder> <new-empty-folder>
+```
+
+None of these commands use the network, an API key or a paid API.
+
+## Conventions
+
+- Python scripts use the standard library only. Run them with `python3 -I`.
+- Tests are plain scripts in `skills/<name>/tests/test_<name>.py` with bare `assert` statements, not pytest.
+- A skill's scripts find their own files from `Path(__file__)`, relative to the skill folder. The `archdocs`, `docsite` and `cross-review` `SKILL.md` files call that folder `SKILL`.
+- Skill folder names are lowercase with hyphens and match the `name` in the `SKILL.md` front matter.
+- `SKILL.md` text is plain technical English with short sentences. See `skills/spec-writing/SKILL.md` for the style.
+- Commit messages: a short lowercase subject, often with a prefix (`feat: ...`, `archdocs: ...`), then a body that says why.
+
+## Rules
+
+- Keep repo-maintenance instructions in `AGENTS.md` and `CLAUDE.md`. Never put them in a `SKILL.md`, because users install those files into their own projects.
+- Do not add third-party Python dependencies to the scripts. The README promises the standard library only.
+- Do not add network calls to the scripts. The README promises they read local files only.
+- Keep each skill self-contained. A user can copy one `skills/<name>/` folder alone, so a skill must not read files from another skill or the repo root.
+- When you add, rename or remove a skill, update the skill tables in `README.md` and the plugin `description` and `keywords` if they list skills.
+- Do not commit `__pycache__/`, `.archdocs/` or `.docsite/` output. `.gitignore` covers them.
+- Do not run `install.sh` unless asked. It writes symlinks into the user's home folder.
+- Only the owner bumps `version` in `.claude-plugin/plugin.json`, tags releases or pushes.
+
+## Test a skill change locally
+
+1. Run the tests and syntax checks above for any skill with scripts.
+2. Load the working copy into an agent:
+   - Claude Code: `claude --plugin-dir .` from the repo root loads this checkout as the plugin for one session.
+   - Codex and other agents: `./install.sh` symlinks the skills, so later edits show up without a re-run. Ask before you run it.
+3. Ask the agent for a task that the skill `description` should trigger, and check that it loads the skill and follows the changed steps.
+4. For `talk-deck`, serve a deck with `python3 -m http.server` in its folder and open it in a browser.
+
+## Verify a change
+
+Before you call work done:
+
+1. Both test scripts exit 0 and print `ok`.
+2. `py_compile` passes for every script you touched.
+3. If you changed `.claude-plugin/`, `json.tool` passes and `claude plugin validate .` passes.
+4. If you changed `install.sh`, `bash -n install.sh` passes.
+5. If you changed a `SKILL.md`, its front matter still has `name` and `description`, and every path it names exists.
+6. `git status` shows no generated files.
+
+## More docs
+
+- `README.md`: install, skill list, requirements and per-skill notes.
+- `skills/archdocs/README.md`: archdocs CLI use without an agent and `archdocs.json` fields.
+- `skills/docsite/references/config.md`: docsite configuration.
+- `skills/docsite/references/gap-review.md`: the docsite content review.
+- `skills/cross-review/references/`: backend and frontend review baselines.
