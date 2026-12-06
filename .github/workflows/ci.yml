@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tests
+        run: |
+          python3 -I skills/archdocs/tests/test_archdocs.py
+          python3 -I skills/docsite/tests/test_docsite.py
+      - name: Syntax check
+        run: python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/talk-deck/share_build.py .github/scripts/check_content.py
+      - name: Manifests
+        run: |
+          python3 -I -m json.tool .claude-plugin/plugin.json >/dev/null
+          python3 -I -m json.tool .claude-plugin/marketplace.json >/dev/null
+      - name: Skill front matter and links
+        run: python3 -I .github/scripts/check_content.py
+      - name: Installer
+        run: |
+          bash -n install.sh
+          shellcheck install.sh
+          HOME="$(mktemp -d)" ./install.sh
