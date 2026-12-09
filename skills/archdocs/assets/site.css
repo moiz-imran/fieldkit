@@ -40,12 +40,12 @@ a:hover { text-decoration: underline; }
 #nav a, #nav summary span { display: block; padding: 3px 6px; border-radius: 6px; color: var(--ink); }
 #nav a:hover { background: var(--soft); text-decoration: none; }
 #nav a.current { background: var(--accent); color: var(--accent-ink); }
-#nav summary { cursor: pointer; list-style: none; display: flex; align-items: center; }
+#nav summary { cursor: pointer; list-style: none; position: relative; }
 #nav summary::-webkit-details-marker { display: none; }
-#nav summary::before { content: "▸"; width: 12px; flex: none; color: var(--muted); font-size: 11px; }
+/* The caret hangs in the left gutter so the text lines up with plain links. */
+#nav summary::before { content: "▸"; position: absolute; left: -12px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); font-size: 11px; }
 #nav details[open] > summary::before { content: "▾"; }
-#nav summary > a, #nav summary > span { flex: 1; }
-#nav .group > summary { font-weight: 600; margin-top: 8px; }
 
 /* page */
 main { min-width: 0; padding: 28px 40px 0; }
