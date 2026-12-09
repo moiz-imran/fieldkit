@@ -44,6 +44,8 @@ PRs are squash-merged, so the PR title becomes the commit on `main`. CI fails a 
 
 [release-please](https://github.com/googleapis/release-please) keeps a release PR open. Each merged `fix:` PR adds a patch release to it, `feat:` a minor release, and `feat!:` or a `BREAKING CHANGE:` footer a major release. The release PR updates `CHANGELOG.md` and `version` in `.claude-plugin/plugin.json`. Merging it tags the version and publishes the GitHub release.
 
+release-please opens the release PR with the `RELEASE_PLEASE_TOKEN` repository secret, so CI runs on it like on any other PR. The secret is a fine-grained personal access token for this repository only, with read and write access to Contents, Issues and Pull requests. Without the secret, release-please falls back to `GITHUB_TOKEN`, and the required `check` does not run on the release PR.
+
 ## Review
 
 The maintainer reviews every PR. CI must pass before merge. Keep a PR to one change.
