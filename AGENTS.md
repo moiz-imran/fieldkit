@@ -13,6 +13,7 @@ fieldkit is a collection of agent skills (`skills/<name>/SKILL.md`) for code rev
 | `skills/<name>/SKILL.md` | The skill itself: YAML front matter (`name`, `description`) and the instructions an agent follows. |
 | `skills/archdocs/` | `scripts/archdocs.py` (CLI), `scripts/render.py` (site renderer), `assets/`, `tests/test_archdocs.py`, `README.md`. |
 | `skills/docsite/` | `scripts/docsite.py` (CLI), `assets/`, `references/`, `tests/test_docsite.py`. |
+| `skills/break-it/` | `scripts/break-it.py` (gate and run), `examples/ticket-triage/` (a full run), `tests/test_break_it.py`, `README.md`. |
 | `skills/cross-review/` | `SKILL.md` and `references/backend.md`, `references/frontend.md` baselines. No scripts. |
 | `skills/spec-writing/` | `SKILL.md` only. |
 | `skills/talk-deck/` | `template/` (starter deck), `examples/thread-flow/` (a finished deck), `share_build.py` (strips speaker notes). |
@@ -31,9 +32,10 @@ There is no install step, build, linter or type checker in this repo. Python 3.9
 # Tests (plain assert scripts, print "ok", exit 0 on success)
 python3 -I skills/archdocs/tests/test_archdocs.py
 python3 -I skills/docsite/tests/test_docsite.py
+python3 -I skills/break-it/tests/test_break_it.py
 
 # Syntax check of every script
-python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/talk-deck/share_build.py
+python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/break-it/scripts/break-it.py skills/talk-deck/share_build.py
 
 # Skill front matter and relative links in tracked Markdown (prints "ok")
 python3 -I .github/scripts/check_content.py
