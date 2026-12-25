@@ -1,6 +1,6 @@
 {
   "name": "fieldkit",
-  "description": "Agent skills for code review, architecture docs, doc sites, spec writing and talk decks.",
+  "description": "Agent skills for code review, client updates, architecture docs, doc sites, spec writing and talk decks.",
   "version": "1.0.1",
   "author": {
     "name": "Moiz Imran",
@@ -15,6 +15,7 @@
     "documentation",
     "arc42",
     "specs",
-    "presentation"
+    "presentation",
+    "status-updates"
   ]
 }

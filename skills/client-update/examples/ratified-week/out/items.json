@@ -1,0 +1,186 @@
+{
+ "from": "2026-12-19",
+ "to": "2026-12-25",
+ "items": [
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/17",
+   "title": "feat: redesign the eval harness and add pre-build design and Ask gates",
+   "date": "2026-12-22",
+   "type": "feat",
+   "internal": false,
+   "id": "U-01"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/22",
+   "title": "feat(orca): add Ticket View and check role models against Orca's catalog",
+   "date": "2026-12-24",
+   "type": "feat",
+   "internal": false,
+   "id": "U-02"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/23",
+   "title": "feat(cli): install the workflow with npx ratified",
+   "date": "2026-12-24",
+   "type": "feat",
+   "internal": false,
+   "id": "U-03"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/24",
+   "title": "docs: rename the repo to ratified",
+   "date": "2026-12-24",
+   "type": "docs",
+   "internal": false,
+   "id": "U-04"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/25",
+   "title": "refactor(orca): move the plugins to ratified-orca-plugins",
+   "date": "2026-12-24",
+   "type": "refactor",
+   "internal": true,
+   "id": "U-05"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/26",
+   "title": "chore(main): release 0.1.0",
+   "date": "2026-12-24",
+   "type": "chore",
+   "internal": true,
+   "id": "U-06"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/27",
+   "title": "ci: stage npm releases for approval",
+   "date": "2026-12-24",
+   "type": "ci",
+   "internal": true,
+   "id": "U-07"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/28",
+   "title": "feat(cli): show the push gate with fake agents in `npx ratified demo`",
+   "date": "2026-12-24",
+   "type": "feat",
+   "internal": false,
+   "id": "U-08"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/29",
+   "title": "chore(main): release 0.2.0",
+   "date": "2026-12-24",
+   "type": "chore",
+   "internal": true,
+   "id": "U-09"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/30",
+   "title": "fix(cli): stop the demo on Ctrl-C",
+   "date": "2026-12-24",
+   "type": "fix",
+   "internal": false,
+   "id": "U-10"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/31",
+   "title": "docs: show the demo recording in the README",
+   "date": "2026-12-24",
+   "type": "docs",
+   "internal": false,
+   "id": "U-11"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/32",
+   "title": "docs: show the current workflow in the slides and diagram",
+   "date": "2026-12-24",
+   "type": "docs",
+   "internal": false,
+   "id": "U-12"
+  },
+  {
+   "kind": "release",
+   "url": "https://github.com/moiz-imran/ratified/releases/tag/v0.1.0",
+   "title": "v0.1.0",
+   "date": "2026-12-24",
+   "type": "release",
+   "internal": false,
+   "id": "U-13"
+  },
+  {
+   "kind": "release",
+   "url": "https://github.com/moiz-imran/ratified/releases/tag/v0.2.0",
+   "title": "v0.2.0",
+   "date": "2026-12-24",
+   "type": "release",
+   "internal": false,
+   "id": "U-14"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/33",
+   "title": "docs: add a \"How it compares\" section to the README",
+   "date": "2026-12-25",
+   "type": "docs",
+   "internal": false,
+   "id": "U-15"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/34",
+   "title": "docs: add OpenHands to the README comparison",
+   "date": "2026-12-25",
+   "type": "docs",
+   "internal": false,
+   "id": "U-16"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/35",
+   "title": "docs: add architecture docs in arc42 form",
+   "date": "2026-12-25",
+   "type": "docs",
+   "internal": false,
+   "id": "U-17"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/36",
+   "title": "ci: build GitHub Pages with a workflow and add the architecture docs site",
+   "date": "2026-12-25",
+   "type": "ci",
+   "internal": true,
+   "id": "U-18"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/37",
+   "title": "fix: read the default branch from origin/HEAD and align docs with the code",
+   "date": "2026-12-25",
+   "type": "fix",
+   "internal": false,
+   "id": "U-19"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/moiz-imran/ratified/pull/38",
+   "title": "docs: add TESTING.md on how ratified is tested",
+   "date": "2026-12-25",
+   "type": "docs",
+   "internal": false,
+   "id": "U-20"
+  }
+ ]
+}

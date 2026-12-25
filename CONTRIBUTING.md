@@ -23,7 +23,8 @@ CI runs the same checks:
 ```bash
 python3 -I skills/archdocs/tests/test_archdocs.py
 python3 -I skills/docsite/tests/test_docsite.py
-python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/talk-deck/share_build.py
+python3 -I skills/client-update/tests/test_client_update.py
+python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/client-update/scripts/client-update.py skills/talk-deck/share_build.py
 python3 -I -m json.tool .claude-plugin/plugin.json >/dev/null
 python3 -I -m json.tool .claude-plugin/marketplace.json >/dev/null
 python3 -I .github/scripts/check_content.py

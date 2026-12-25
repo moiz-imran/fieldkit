@@ -1,0 +1,16 @@
+4 of 15 client-facing items linked, 0 omitted on purpose.
+warn: bullet with no link: WIP: same docs approach as Project Falcon.
+FAIL: line 10: 'localhost' looks like a private host
+FAIL: line 14: 'WIP' looks like an internal note
+FAIL: line 14: 'Project Falcon' is on the deny list
+FAIL: U-02 is client-facing and not in the update: feat(orca): add Ticket View and check role models against Orca's catal (https://github.com/moiz-imran/ratified/pull/22)
+FAIL: U-04 is client-facing and not in the update: docs: rename the repo to ratified (https://github.com/moiz-imran/ratified/pull/24)
+FAIL: U-10 is client-facing and not in the update: fix(cli): stop the demo on Ctrl-C (https://github.com/moiz-imran/ratified/pull/30)
+FAIL: U-11 is client-facing and not in the update: docs: show the demo recording in the README (https://github.com/moiz-imran/ratified/pull/31)
+FAIL: U-12 is client-facing and not in the update: docs: show the current workflow in the slides and diagram (https://github.com/moiz-imran/ratified/pull/32)
+FAIL: U-13 is client-facing and not in the update: v0.1.0 (https://github.com/moiz-imran/ratified/releases/tag/v0.1.0)
+FAIL: U-15 is client-facing and not in the update: docs: add a "How it compares" section to the README (https://github.com/moiz-imran/ratified/pull/33)
+FAIL: U-16 is client-facing and not in the update: docs: add OpenHands to the README comparison (https://github.com/moiz-imran/ratified/pull/34)
+FAIL: U-17 is client-facing and not in the update: docs: add architecture docs in arc42 form (https://github.com/moiz-imran/ratified/pull/35)
+FAIL: U-19 is client-facing and not in the update: fix: read the default branch from origin/HEAD and align docs with the  (https://github.com/moiz-imran/ratified/pull/37)
+FAIL: U-20 is client-facing and not in the update: docs: add TESTING.md on how ratified is tested (https://github.com/moiz-imran/ratified/pull/38)
