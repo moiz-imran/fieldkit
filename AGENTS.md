@@ -13,6 +13,7 @@ fieldkit is a collection of agent skills (`skills/<name>/SKILL.md`) for code rev
 | `skills/<name>/SKILL.md` | The skill itself: YAML front matter (`name`, `description`) and the instructions an agent follows. |
 | `skills/archdocs/` | `scripts/archdocs.py` (CLI), `scripts/render.py` (site renderer), `assets/`, `tests/test_archdocs.py`, `README.md`. |
 | `skills/docsite/` | `scripts/docsite.py` (CLI), `assets/`, `references/`, `tests/test_docsite.py`. |
+| `skills/scope-estimate/` | `scripts/scope-estimate.py` (lines and check), `references/estimate.md` (template), `examples/clinic-booking/`, `tests/test_scope_estimate.py`, `README.md`. |
 | `skills/cross-review/` | `SKILL.md` and `references/backend.md`, `references/frontend.md` baselines. No scripts. |
 | `skills/spec-writing/` | `SKILL.md` only. |
 | `skills/talk-deck/` | `template/` (starter deck), `examples/thread-flow/` (a finished deck), `share_build.py` (strips speaker notes). |
@@ -31,9 +32,10 @@ There is no install step, build, linter or type checker in this repo. Python 3.9
 # Tests (plain assert scripts, print "ok", exit 0 on success)
 python3 -I skills/archdocs/tests/test_archdocs.py
 python3 -I skills/docsite/tests/test_docsite.py
+python3 -I skills/scope-estimate/tests/test_scope_estimate.py
 
 # Syntax check of every script
-python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/talk-deck/share_build.py
+python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/scope-estimate/scripts/scope-estimate.py skills/talk-deck/share_build.py
 
 # Skill front matter and relative links in tracked Markdown (prints "ok")
 python3 -I .github/scripts/check_content.py
