@@ -95,7 +95,7 @@ def code_lines(text, py):
         s = ln.strip()
         if s.startswith("#" if py else ("//", "*", "/*")):
             continue
-        ln = re.sub(r"(['\"`])(?:\\.|(?!\1).)*\1", '""', ln)
+        ln = re.sub(r"(['\"`])(?:\\.|(?!\1)[^\\])*\1", '""', ln)
         ln = ln.split(" #")[0] if py else re.sub(r"\s//.*$", "", ln)
         out.append((n, ln))
     return out
