@@ -1,6 +1,6 @@
 # fieldkit
 
-Agent skills for code review, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
+Agent skills for code review, engineering management, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
 
 [![CI](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml/badge.svg)](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -57,6 +57,12 @@ Use `docsite` to see what docs a project already has. Use `archdocs` to write th
 |---|---|
 | [`talk-deck`](skills/talk-deck/SKILL.md) | Designs and builds an animated talk as a static web deck. Each talk gets its own visual world, with one movement per click, a presenter view, speaker notes, cues and a Play mode. It works in stages: outline, concept, storyboard, then build. `share_build.py` makes a copy with the notes removed, for sharing. See [a deck built with it](https://moiz-imran.github.io/agent-workflow/deck/). |
 
+### Engineering management
+
+| Skill | What it does |
+|---|---|
+| [`growth-evidence`](skills/growth-evidence/SKILL.md) | Gathers one person's PRs, reviews and tickets into numbered evidence for a 1:1 or review, and checks the notes: every claim cites an item, behaviour comes before the score, no personal matters. Everything stays local. See [a made-up engineer's half-year](skills/growth-evidence/examples/made-up-team/README.md). |
+
 ### Code review
 
 | Skill | What it does |
@@ -71,7 +77,7 @@ A skill is a folder with a `SKILL.md` file. The agent reads its `description` an
 
 ### Requirements
 
-- Python 3.9 or later for the `archdocs` and `docsite` scripts. They use the standard library only.
+- Python 3.9 or later for the `archdocs`, `docsite` and `growth-evidence` scripts. They use the standard library only.
 - The scripts read local files only and never use the network. Your agent gets the content: it clones repos and fetches Confluence or Drive pages with the tools you have connected. Without an agent, export or clone the content first.
 - `docsite` can't read Word, PDF, PowerPoint or Excel files itself. Your agent converts them with a document skill, or with `pandoc` or `markitdown`.
 

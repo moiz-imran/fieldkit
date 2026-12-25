@@ -1,0 +1,339 @@
+{
+ "person": "riley-ng",
+ "from": "2026-07-01",
+ "to": "2026-12-31",
+ "items": [
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/103",
+   "title": "fix: round invoice totals to the cent",
+   "date": "2026-07-05",
+   "repo": "juniper-labs/ledger",
+   "merged": true,
+   "days_open": 2,
+   "comments": 5,
+   "labels": [],
+   "id": "E-001"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/200",
+   "title": "feat: webhook signatures for partners",
+   "date": "2026-07-10",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-002"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/106",
+   "title": "feat: export ledger entries as CSV",
+   "date": "2026-07-21",
+   "repo": "juniper-labs/ledger",
+   "merged": true,
+   "days_open": 7,
+   "comments": 2,
+   "labels": [],
+   "id": "E-003"
+  },
+  {
+   "kind": "ticket",
+   "url": "https://tracker.example.com/browse/LED-41",
+   "title": "LED-41 Customers can't download old statements",
+   "date": "2026-07-22",
+   "repo": "",
+   "id": "E-004"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/109",
+   "title": "test: cover the late-fee calculator",
+   "date": "2026-07-29",
+   "repo": "juniper-labs/ledger",
+   "merged": true,
+   "days_open": 1,
+   "comments": 6,
+   "labels": [],
+   "id": "E-005"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/201",
+   "title": "fix: timezone in the invoice due date",
+   "date": "2026-07-30",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-006"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/202",
+   "title": "feat: partner sandbox accounts",
+   "date": "2026-08-12",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-007"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/payouts/pull/112",
+   "title": "feat: multi-currency balances",
+   "date": "2026-08-19",
+   "repo": "juniper-labs/payouts",
+   "merged": true,
+   "days_open": 13,
+   "comments": 0,
+   "labels": [],
+   "id": "E-008"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/115",
+   "title": "fix: currency code shown twice on statements",
+   "date": "2026-08-22",
+   "repo": "juniper-labs/ledger",
+   "merged": true,
+   "days_open": 1,
+   "comments": 1,
+   "labels": [],
+   "id": "E-009"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/203",
+   "title": "refactor: move tax rules to config",
+   "date": "2026-08-27",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-010"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/118",
+   "title": "refactor: split the payments service from billing",
+   "date": "2026-09-04",
+   "repo": "juniper-labs/ledger",
+   "merged": true,
+   "days_open": 2,
+   "comments": 8,
+   "labels": [],
+   "id": "E-011"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/204",
+   "title": "feat: dunning emails",
+   "date": "2026-09-09",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-012"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/121",
+   "title": "feat: draft support for partial refunds",
+   "date": "2026-09-15",
+   "repo": "juniper-labs/ledger",
+   "merged": false,
+   "days_open": null,
+   "comments": 1,
+   "labels": [],
+   "id": "E-013"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/payouts/pull/124",
+   "title": "docs: runbook for failed payouts",
+   "date": "2026-09-25",
+   "repo": "juniper-labs/payouts",
+   "merged": true,
+   "days_open": 1,
+   "comments": 5,
+   "labels": [],
+   "id": "E-014"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/205",
+   "title": "fix: tax rounding for EU invoices",
+   "date": "2026-09-30",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-015"
+  },
+  {
+   "kind": "ticket",
+   "url": "https://tracker.example.com/browse/LED-57",
+   "title": "LED-57 On-call: payouts stuck after bank outage",
+   "date": "2026-10-08",
+   "repo": "",
+   "id": "E-016"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/127",
+   "title": "fix: retry payouts on a 503 from the bank API",
+   "date": "2026-10-09",
+   "repo": "juniper-labs/ledger",
+   "merged": true,
+   "days_open": 2,
+   "comments": 9,
+   "labels": [],
+   "id": "E-017"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/206",
+   "title": "feat: partner rate limits",
+   "date": "2026-10-14",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-018"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/130",
+   "title": "feat: monthly statements as PDF",
+   "date": "2026-10-28",
+   "repo": "juniper-labs/ledger",
+   "merged": true,
+   "days_open": 8,
+   "comments": 0,
+   "labels": [],
+   "id": "E-019"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/207",
+   "title": "docs: local setup for the ledger",
+   "date": "2026-10-30",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-020"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/133",
+   "title": "chore: upgrade the PDF library",
+   "date": "2026-11-04",
+   "repo": "juniper-labs/ledger",
+   "merged": true,
+   "days_open": 1,
+   "comments": 8,
+   "labels": [],
+   "id": "E-021"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/208",
+   "title": "fix: seed data for local runs",
+   "date": "2026-11-06",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-022"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/payouts/pull/136",
+   "title": "fix: statement totals off by one day at month end",
+   "date": "2026-11-13",
+   "repo": "juniper-labs/payouts",
+   "merged": true,
+   "days_open": 1,
+   "comments": 3,
+   "labels": [],
+   "id": "E-023"
+  },
+  {
+   "kind": "ticket",
+   "url": "https://tracker.example.com/browse/LED-70",
+   "title": "LED-70 Month-end statements wrong for UTC+ customers",
+   "date": "2026-11-14",
+   "repo": "",
+   "id": "E-024"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/209",
+   "title": "feat: first endpoint: list refunds",
+   "date": "2026-11-19",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-025"
+  },
+  {
+   "kind": "ticket",
+   "url": "https://tracker.example.com/browse/LED-63",
+   "title": "LED-63 Onboard the new hire to the ledger codebase",
+   "date": "2026-11-21",
+   "repo": "",
+   "id": "E-026"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/139",
+   "title": "feat: audit log for manual balance changes",
+   "date": "2026-11-27",
+   "repo": "juniper-labs/ledger",
+   "merged": true,
+   "days_open": 2,
+   "comments": 0,
+   "labels": [],
+   "id": "E-027"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/142",
+   "title": "test: property tests for currency conversion",
+   "date": "2026-12-03",
+   "repo": "juniper-labs/ledger",
+   "merged": true,
+   "days_open": 1,
+   "comments": 1,
+   "labels": [],
+   "id": "E-028"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/210",
+   "title": "feat: dunning email schedule settings",
+   "date": "2026-12-04",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-029"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/ledger/pull/145",
+   "title": "fix: audit log missed bulk edits",
+   "date": "2026-12-10",
+   "repo": "juniper-labs/ledger",
+   "merged": true,
+   "days_open": 1,
+   "comments": 6,
+   "labels": [],
+   "id": "E-030"
+  },
+  {
+   "kind": "review",
+   "url": "https://github.com/juniper-labs/ledger/pull/211",
+   "title": "fix: VAT ids validated on save",
+   "date": "2026-12-12",
+   "repo": "juniper-labs/ledger",
+   "author_is_person": false,
+   "id": "E-031"
+  },
+  {
+   "kind": "pr",
+   "url": "https://github.com/juniper-labs/payouts/pull/148",
+   "title": "feat: alert on payouts stuck over 24 hours",
+   "date": "2026-12-18",
+   "repo": "juniper-labs/payouts",
+   "merged": true,
+   "days_open": 2,
+   "comments": 6,
+   "labels": [],
+   "id": "E-032"
+  }
+ ]
+}
