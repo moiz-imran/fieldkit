@@ -1,0 +1,2 @@
+phase 2: 0 sites left in phases 1 to 2, 83 in later phases.
+ok

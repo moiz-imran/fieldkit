@@ -1,0 +1,11 @@
+FAIL: src/components/hooks/useGlobalState.ts:10 still uses `<store>(...)`
+FAIL: src/components/hooks/useModified.ts:10 still uses `<store>(...)`
+FAIL: src/components/hooks/useGlobalState.ts:6 still uses `<store>.getState(...)`
+FAIL: src/components/hooks/useGlobalState.ts:7 still uses `<store>.setState(...)`
+FAIL: src/components/hooks/useGlobalState.ts:10 still uses `<store>.setState(...)`
+FAIL: src/components/hooks/useModified.ts:6 still uses `<store>.setState(...)`
+FAIL: src/components/hooks/useGlobalState.ts:3 still uses `create(...)`
+FAIL: src/components/hooks/useModified.ts:3 still uses `create(...)`
+FAIL: src/components/hooks/useGlobalState.ts:1 still uses `import zustand`
+FAIL: src/components/hooks/useModified.ts:1 still uses `import zustand`
+phase 2: 10 sites left in phases 1 to 2, 83 in later phases.

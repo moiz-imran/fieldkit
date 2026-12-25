@@ -1,6 +1,6 @@
 # fieldkit
 
-Agent skills for code review, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
+Agent skills for code review, migrations, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
 
 [![CI](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml/badge.svg)](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -57,6 +57,12 @@ Use `docsite` to see what docs a project already has. Use `archdocs` to write th
 |---|---|
 | [`talk-deck`](skills/talk-deck/SKILL.md) | Designs and builds an animated talk as a static web deck. Each talk gets its own visual world, with one movement per click, a presenter view, speaker notes, cues and a Play mode. It works in stages: outline, concept, storyboard, then build. `share_build.py` makes a copy with the notes removed, for sharing. See [a deck built with it](https://moiz-imran.github.io/agent-workflow/deck/). |
 
+### Migrations
+
+| Skill | What it does |
+|---|---|
+| [`upgrade-path`](skills/upgrade-path/SKILL.md) | Plans a library swap or major upgrade. A script finds every use of the library, including the stores and wrappers built from it, and groups them by pattern. The agent writes phases that each own some of those patterns, with a test each, and a gate fails a phase until its sites are gone. See [replacing zustand in umami](skills/upgrade-path/examples/umami-zustand/README.md). |
+
 ### Code review
 
 | Skill | What it does |
@@ -71,7 +77,7 @@ A skill is a folder with a `SKILL.md` file. The agent reads its `description` an
 
 ### Requirements
 
-- Python 3.9 or later for the `archdocs` and `docsite` scripts. They use the standard library only.
+- Python 3.9 or later for the `archdocs`, `docsite` and `upgrade-path` scripts. They use the standard library only.
 - The scripts read local files only and never use the network. Your agent gets the content: it clones repos and fetches Confluence or Drive pages with the tools you have connected. Without an agent, export or clone the content first.
 - `docsite` can't read Word, PDF, PowerPoint or Excel files itself. Your agent converts them with a document skill, or with `pandoc` or `markitdown`.
 
