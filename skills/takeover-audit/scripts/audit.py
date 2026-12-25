@@ -41,6 +41,26 @@ SECTIONS = ["Summary", "Risk register", "First 30 days", "Questions for the prev
 CITE = re.compile(r"`([\w./@+()\[\]-][\w./@+()\[\]\- ]*?)(?::(\d+)(?:-(\d+))?)?`")  # Next.js paths use () and []
 
 
+def plausible(m, rel):
+    """A hard-coded value that looks like a real credential, not a placeholder, an i18n key or a test fixture."""
+    v = m.group(m.lastindex)
+    return not (PLACEHOLDER.search(v) or TEST_FILE.search(rel) or DOTTED.search(v)
+                or not (re.search(r"\d", v) and re.search(r"[A-Za-z]", v)))
+
+
+def exposed_values(repo, hit):
+    """Re-read a flagged line and return the matched value, for comparison only; it is never stored or printed."""
+    lines = (read(repo / hit["path"]) or "").splitlines()
+    if not 0 < hit["line"] <= len(lines):
+        return []
+    found = []
+    for kind, rx in SECRET_RES:
+        m = rx.search(lines[hit["line"] - 1])
+        if m and kind == hit["kind"]:
+            found.append(m.group(m.lastindex) if kind == "Hard-coded secret" else m.group(0))
+    return found
+
+
 def files(repo):
     for root, dirs, names in os.walk(repo):
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
@@ -72,7 +92,7 @@ def git(repo, *args):
 
 def scan_files(repo):
     langs, loc = collections.Counter(), {}
-    tests, sources, markers, secrets, big, env_files = [], [], collections.Counter(), [], [], []
+    tests, sources, markers, exposures, big, env_files = [], [], collections.Counter(), [], [], []
     texts = {}
     for p, rel in files(repo):
         size = p.stat().st_size
@@ -99,11 +119,9 @@ def scan_files(repo):
                 m = rx.search(ln)
                 if not m:
                     continue
-                value = m.group(m.lastindex) if kind == "Hard-coded secret" else m.group(0)
-                if kind == "Hard-coded secret" and (PLACEHOLDER.search(value) or TEST_FILE.search(rel) or DOTTED.search(value)
-                                                    or not (re.search(r"\d", value) and re.search(r"[A-Za-z]", value))):
+                if kind == "Hard-coded secret" and not plausible(m, rel):
                     continue
-                secrets.append({"kind": kind, "path": rel, "line": i, "preview": value[:4] + "…"})
+                exposures.append({"kind": kind, "path": rel, "line": i})  # never any part of the value
                 break
     return texts, {
         "languages": [{"language": k, "lines": v} for k, v in langs.most_common()],
@@ -111,7 +129,7 @@ def scan_files(repo):
         "source_lines": sum(loc[r] for r in sources), "test_lines": sum(loc[r] for r in tests),
         "markers": [{"path": k, "count": v} for k, v in markers.most_common(10)],
         "marker_total": sum(markers.values()),
-        "secrets": secrets[:50], "secret_total": len(secrets),
+        "exposures": exposures[:50], "exposure_count": len(exposures),
         "large_files": sorted(big, key=lambda b: -b["mb"])[:10],
         "env_files": env_files,
     }, loc
@@ -305,7 +323,7 @@ def facts_md(f):
                               for k, v in d.items() if k not in ("license_kind", "readme_lines")))
     L.append(f"- License kind: {d['license_kind'] or 'none'}; README lines: {d['readme_lines']}")
     L += ["", "## Secrets", ""]
-    L += [f"- {s['kind']} at `{s['path']}:{s['line']}` ({s['preview']})" for s in fl["secrets"]] or ["- None matched"]
+    L += [f"- {s['kind']} at `{s['path']}:{s['line']}`" for s in fl["exposures"]] or ["- None matched"]
     if fl["env_files"]:
         L.append("- Committed env files: " + ", ".join(f"`{e}`" for e in fl["env_files"]))
     g = f["git"]
@@ -340,7 +358,7 @@ def cmd_scan(a):
         gi.write_text("*\n")  # the audit stays out of the repo it audits
     print(f"Wrote {out / 'facts.md'} and facts.json")
     print(f"  {file_facts['source_files']} source files, {file_facts['test_files']} test files, "
-          f"{len(facts['dependencies'])} manifests, {file_facts['secret_total']} possible secrets")
+          f"{len(facts['dependencies'])} manifests, {file_facts['exposure_count']} possible exposed credentials")
 
 
 # ---------------------------------------------------------------- check
@@ -420,11 +438,11 @@ def cmd_check(a):
     facts = out / "facts.json"
     if facts.exists():
         f = json.loads(facts.read_text())
-        for s in f["files"]["secrets"]:
-            if s["preview"].rstrip("…") and re.search(re.escape(s["preview"].rstrip("…")) + r"\w{6,}", text):
-                errs.append(f"report repeats a secret value from {s['path']}:{s['line']}; name where it is, never the value")
-        if f["files"]["secret_total"] and not re.search(r"(?i)secret|credential|key", "\n".join(secs.get("Risk register", []))):
-            warns.append(f"facts list {f['files']['secret_total']} possible secrets but the risk register names none")
+        for hit in f["files"]["exposures"]:
+            if any(v in text for v in exposed_values(repo, hit)):
+                errs.append(f"report repeats a flagged value from {hit['path']}:{hit['line']}; name where it is, never the value")
+        if f["files"]["exposure_count"] and not re.search(r"(?i)secret|credential|key", "\n".join(secs.get("Risk register", []))):
+            warns.append(f"facts list {f['files']['exposure_count']} possible exposed credentials but the risk register names none")
     for w in warns:
         print("warn:", w)
     if errs:

@@ -18,7 +18,7 @@ python3 -I $S check --repo ../client-app   # exit 1 on a failure
 - Lines by language, source and test files, and TODO and FIXME markers.
 - Each manifest's dependencies, version ranges, lockfile, git dependencies and runtime floor (npm, pip, pyproject, Go).
 - CI files and whether they run tests, lint and deploys. README, contributing guide, license kind, env example, architecture docs, Dockerfile.
-- Possible committed secrets and env files, with values cut to four characters.
+- Possible committed credentials and env files, by kind, file and line. No part of a value is stored.
 - From git: commits and authors in the window, hotspots (files that change often and are large), and folders where one author made 80% or more of the changes. Authors are counted, never named.
 
 ## What the check verifies

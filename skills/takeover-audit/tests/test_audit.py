@@ -47,9 +47,10 @@ with tempfile.TemporaryDirectory() as t:
     fl = f["files"]
     assert fl["source_files"] == 3 and fl["test_files"] == 1, fl
     assert fl["marker_total"] == 2 and not any("node_modules" in m["path"] for m in fl["markers"])
-    kinds = {(s["kind"], s["path"]) for s in fl["secrets"]}
+    kinds = {(s["kind"], s["path"]) for s in fl["exposures"]}
     assert ("AWS access key", "src/aws.ts") in kinds and ("Hard-coded secret", "src/config.ts") in kinds, kinds
-    assert all("AKIAABCDEFGH" not in json.dumps(s) for s in fl["secrets"])  # values never stored whole
+    stored = (out / "facts.json").read_text() + (out / "facts.md").read_text()
+    assert "AKIA" not in stored and "Zx91" not in stored  # no part of a value is ever stored
     assert fl["env_files"] == [".env"]
     npm = next(d for d in f["dependencies"] if d["manifest"] == "package.json")
     assert npm["count"] == 4 and npm["unpinned"] == ["express", "jest"] and npm["direct_from_git"] == ["internal-ui"]
@@ -103,6 +104,6 @@ Dependency licenses and known vulnerabilities, since the scan runs offline.
     r = run("check", "--repo", str(repo), "--out", str(out))
     assert r.returncode == 1, r.stdout
     for want in ("Critical", "evidence cites no path", "past the end", "ID used twice", "What was not checked",
-                 "repeats a secret", "src/missing.ts"):
+                 "repeats a flagged value", "src/missing.ts"):
         assert want in r.stdout, (want, r.stdout)
 print("ok")

@@ -46,7 +46,7 @@ Hotspots (changed often and large):
 - `src/tracker/index.ts`: 24 commits, 814 lines, 9 authors
 - `src/lib/schema.ts`: 30 commits, 427 lines, 4 authors
 
-Areas (top folder, share of commits by its most active author):
+Areas (folder, share of commits by its most active author):
 
 - `src/app`: 617 commits, 50 authors, top author 44%
 - `src/components`: 331 commits, 27 authors, top author 42%
