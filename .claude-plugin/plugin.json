@@ -1,6 +1,6 @@
 {
   "name": "fieldkit",
-  "description": "Agent skills for code review, codebase takeovers, agent readiness, evals, client estimates, migrations, engineering management, architecture docs, doc sites, spec writing and talk decks.",
+  "description": "Agent skills for code review, codebase takeovers, agent readiness, evals, client estimates, migrations, engineering management, client updates, architecture docs, doc sites, spec writing and talk decks.",
   "version": "1.0.1",
   "author": {
     "name": "Moiz Imran",
@@ -21,6 +21,7 @@
     "presentation",
     "estimates",
     "migrations",
-    "engineering-management"
+    "engineering-management",
+    "status-updates"
   ]
 }
