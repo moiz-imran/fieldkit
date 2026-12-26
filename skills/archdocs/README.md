@@ -1,8 +1,8 @@
 # archdocs
 
-An agent skill for writing and maintaining a project's architecture docs repo in the [arc42](https://arc42.org) structure. It scaffolds the repo, writes and updates pages from the code, checks the docs in CI, keeps code citations pinned to commits, and builds a searchable static site.
+An agent skill for writing and maintaining a project's architecture docs repo in the [arc42](https://arc42.org) structure. It scaffolds the repo, writes and updates pages from the code, checks the docs in CI and keeps code citations pinned to commits. The [docsite](../docsite/SKILL.md) skill builds the site from it.
 
-Python 3.9+, standard library only. Nothing else to install.
+Python 3.9+, standard library only. `build` needs the docsite skill next to this one, which `install.sh` sets up.
 
 ## Install
 
@@ -19,7 +19,7 @@ python3 -I $S init  --dir orders-docs --title "Orders platform" \
 python3 -I $S pin   --dir orders-docs   # record each service's current commit
 python3 -I $S check --dir orders-docs   # exit 1 on a failure
 python3 -I $S repin --dir orders-docs --write   # move citations to new commits
-python3 -I $S build --dir orders-docs   # orders-docs/site/index.html
+python3 -I $S build --dir orders-docs   # orders-docs/site/index.html, built by docsite
 ```
 
 ## Configure
@@ -34,7 +34,7 @@ Each docs repo has an `archdocs.json` at its root. `init` writes one; `assets/ar
 
 ## Citations
 
-Claims cite code as `alias:path:line` or `alias:path:12-18` anywhere in the text, or as `` `alias:path symbol` `` inside a code span. `check` verifies each one against the pinned commit. `build` turns each one into a link to the code at that commit.
+Claims cite code as `alias:path:line` or `alias:path:12-18` anywhere in the text, or as `` `alias:path symbol` `` inside a code span. `check` verifies each one against the pinned commit. `build` turns each one into a link to the code at that commit, then has docsite build the site with the 12 sections as its menu.
 
 ## CI
 
@@ -52,6 +52,5 @@ python3 -I archdocs/scripts/archdocs.py check
 |---|---|
 | `SKILL.md` | Instructions for the agent |
 | `scripts/archdocs.py` | The commands |
-| `scripts/render.py` | Markdown to HTML and the site |
-| `assets/` | Site CSS and JS, and the example config |
+| `assets/archdocs.example.json` | The example config |
 | `tests/test_archdocs.py` | End-to-end check: `python3 -I tests/test_archdocs.py` |
