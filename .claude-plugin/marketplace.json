@@ -1,8 +1,8 @@
 {
   "name": "fieldkit",
-  "description": "Agent skills for code review, codebase takeovers, agent readiness, architecture docs, doc sites, spec writing and talk decks.",
+  "description": "Agent skills for code review, codebase takeovers, agent readiness, evals, architecture docs, doc sites, spec writing and talk decks.",
   "owner": { "name": "Moiz Imran", "url": "https://github.com/moiz-imran" },
   "plugins": [
-    { "name": "fieldkit", "source": "./", "description": "Agent skills for code review, codebase takeovers, agent readiness, architecture docs, doc sites, spec writing and talk decks." }
+    { "name": "fieldkit", "source": "./", "description": "Agent skills for code review, codebase takeovers, agent readiness, evals, architecture docs, doc sites, spec writing and talk decks." }
   ]
 }

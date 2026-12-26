@@ -1,6 +1,6 @@
 # fieldkit
 
-Agent skills for code review, codebase takeovers, agent readiness, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
+Agent skills for code review, codebase takeovers, agent readiness, evals, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
 
 [![CI](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml/badge.svg)](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -69,6 +69,12 @@ Use `docsite` to see what docs a project already has. Use `archdocs` to write th
 |---|---|
 | [`agent-ready`](skills/agent-ready/SKILL.md) | Scores how ready a repo is for coding agents, out of 100, across instructions, feedback loops, workflow, guardrails and environment. It lints AGENTS.md or CLAUDE.md, can run and time the repo's own tests, and lists what to fix first. See [runs on umami and ratified](skills/agent-ready/README.md#examples). |
 
+### Evals
+
+| Skill | What it does |
+|---|---|
+| [`break-it`](skills/break-it/SKILL.md) | Builds an eval set for an LLM feature. One agent drafts normal, edge and adversarial cases, a second agent tries to break each one, and a script keeps the survivors: no near duplicates, enough hard cases, balanced labels, no answers that give themselves away. Then it scores any command on the set. See [a ticket-routing run](skills/break-it/examples/ticket-triage/README.md). |
+
 ### Code review
 
 | Skill | What it does |
@@ -83,7 +89,7 @@ A skill is a folder with a `SKILL.md` file. The agent reads its `description` an
 
 ### Requirements
 
-- Python 3.9 or later for the `archdocs`, `docsite`, `takeover-audit` and `agent-ready` scripts. They use the standard library only.
+- Python 3.9 or later for the `archdocs`, `docsite`, `takeover-audit`, `agent-ready` and `break-it` scripts. They use the standard library only.
 - The scripts read local files only and never use the network. Your agent gets the content: it clones repos and fetches Confluence or Drive pages with the tools you have connected. Without an agent, export or clone the content first.
 - `docsite` can't read Word, PDF, PowerPoint or Excel files itself. Your agent converts them with a document skill, or with `pandoc` or `markitdown`.
 

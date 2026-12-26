@@ -22,8 +22,9 @@ jobs:
           python3 -I skills/docsite/tests/test_docsite.py
           python3 -I skills/takeover-audit/tests/test_audit.py
           python3 -I skills/agent-ready/tests/test_agent_ready.py
+          python3 -I skills/break-it/tests/test_break_it.py
       - name: Syntax check
-        run: python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/talk-deck/share_build.py .github/scripts/check_content.py
+        run: python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/break-it/scripts/break-it.py skills/talk-deck/share_build.py .github/scripts/check_content.py
       - name: Manifests
         run: |
           python3 -I -m json.tool .claude-plugin/plugin.json >/dev/null
