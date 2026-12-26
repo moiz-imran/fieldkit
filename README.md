@@ -1,6 +1,6 @@
 # fieldkit
 
-Agent skills for code review, codebase takeovers, agent readiness, evals, client estimates, migrations, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
+Agent skills for code review, codebase takeovers, agent readiness, evals, client estimates, migrations, engineering management, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
 
 [![CI](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml/badge.svg)](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -87,6 +87,12 @@ Use `docsite` to see what docs a project already has. Use `archdocs` to write th
 |---|---|
 | [`upgrade-path`](skills/upgrade-path/SKILL.md) | Plans a library swap or major upgrade. A script finds every use of the library, including the stores and wrappers built from it, and groups them by pattern. The agent writes phases that each own some of those patterns, with a test each, and a gate fails a phase until its sites are gone. See [replacing zustand in umami](skills/upgrade-path/examples/umami-zustand/README.md). |
 
+### Engineering management
+
+| Skill | What it does |
+|---|---|
+| [`growth-evidence`](skills/growth-evidence/SKILL.md) | Gathers one person's PRs, reviews and tickets into numbered evidence for a 1:1 or review, and checks the notes: every claim cites an item, behaviour comes before the score, no personal matters. Everything stays local. See [a made-up engineer's half-year](skills/growth-evidence/examples/made-up-team/README.md). |
+
 ### Code review
 
 | Skill | What it does |
@@ -101,7 +107,7 @@ A skill is a folder with a `SKILL.md` file. The agent reads its `description` an
 
 ### Requirements
 
-- Python 3.9 or later for the `archdocs`, `docsite`, `takeover-audit`, `agent-ready`, `break-it`, `scope-estimate` and `upgrade-path` scripts. They use the standard library only.
+- Python 3.9 or later for the `archdocs`, `docsite`, `takeover-audit`, `agent-ready`, `break-it`, `scope-estimate`, `upgrade-path` and `growth-evidence` scripts. They use the standard library only.
 - The scripts read local files only and never use the network. Your agent gets the content: it clones repos and fetches Confluence or Drive pages with the tools you have connected. Without an agent, export or clone the content first.
 - `docsite` can't read Word, PDF, PowerPoint or Excel files itself. Your agent converts them with a document skill, or with `pandoc` or `markitdown`.
 

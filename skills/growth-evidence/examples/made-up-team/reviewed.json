@@ -1,0 +1,187 @@
+{
+ "total_count": 13,
+ "items": [
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/200",
+   "title": "feat: webhook signatures for partners",
+   "created_at": "2026-07-10T08:00:00Z",
+   "closed_at": "2026-07-10T18:00:00Z",
+   "user": {
+    "login": "sam-k"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-07-10T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/201",
+   "title": "fix: timezone in the invoice due date",
+   "created_at": "2026-07-30T08:00:00Z",
+   "closed_at": "2026-07-30T18:00:00Z",
+   "user": {
+    "login": "ava-m"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-07-30T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/202",
+   "title": "feat: partner sandbox accounts",
+   "created_at": "2026-08-12T08:00:00Z",
+   "closed_at": "2026-08-12T18:00:00Z",
+   "user": {
+    "login": "sam-k"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-08-12T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/203",
+   "title": "refactor: move tax rules to config",
+   "created_at": "2026-08-27T08:00:00Z",
+   "closed_at": "2026-08-27T18:00:00Z",
+   "user": {
+    "login": "jo-p"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-08-27T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/204",
+   "title": "feat: dunning emails",
+   "created_at": "2026-09-09T08:00:00Z",
+   "closed_at": "2026-09-09T18:00:00Z",
+   "user": {
+    "login": "ava-m"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-09T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/205",
+   "title": "fix: tax rounding for EU invoices",
+   "created_at": "2026-09-30T08:00:00Z",
+   "closed_at": "2026-09-30T18:00:00Z",
+   "user": {
+    "login": "jo-p"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/206",
+   "title": "feat: partner rate limits",
+   "created_at": "2026-10-14T08:00:00Z",
+   "closed_at": "2026-10-14T18:00:00Z",
+   "user": {
+    "login": "sam-k"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-10-14T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/207",
+   "title": "docs: local setup for the ledger",
+   "created_at": "2026-10-30T08:00:00Z",
+   "closed_at": "2026-10-30T18:00:00Z",
+   "user": {
+    "login": "new-hire-1"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-10-30T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/208",
+   "title": "fix: seed data for local runs",
+   "created_at": "2026-11-06T08:00:00Z",
+   "closed_at": "2026-11-06T18:00:00Z",
+   "user": {
+    "login": "new-hire-1"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-11-06T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/209",
+   "title": "feat: first endpoint: list refunds",
+   "created_at": "2026-11-19T08:00:00Z",
+   "closed_at": "2026-11-19T18:00:00Z",
+   "user": {
+    "login": "new-hire-1"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-11-19T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/210",
+   "title": "feat: dunning email schedule settings",
+   "created_at": "2026-12-04T08:00:00Z",
+   "closed_at": "2026-12-04T18:00:00Z",
+   "user": {
+    "login": "ava-m"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-12-04T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/211",
+   "title": "fix: VAT ids validated on save",
+   "created_at": "2026-12-12T08:00:00Z",
+   "closed_at": "2026-12-12T18:00:00Z",
+   "user": {
+    "login": "jo-p"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-12-12T18:00:00Z"
+   }
+  },
+  {
+   "html_url": "https://github.com/juniper-labs/ledger/pull/212",
+   "title": "feat: alert on payouts stuck over 24 hours",
+   "created_at": "2026-12-15T08:00:00Z",
+   "closed_at": "2026-12-15T18:00:00Z",
+   "user": {
+    "login": "riley-ng"
+   },
+   "comments": 2,
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-12-15T18:00:00Z"
+   }
+  }
+ ]
+}

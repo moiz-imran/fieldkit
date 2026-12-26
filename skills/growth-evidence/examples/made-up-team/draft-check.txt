@@ -1,0 +1,9 @@
+5 of 32 evidence items cited (27 unused).
+warn: line 7: 'smart' labels the person; describe what they did instead
+warn: 4 of 5 citations are from the last quarter of the period; look at the earlier months too
+FAIL: Delivery: score comes before any behaviour; describe what they did first
+FAIL: Delivery: behaviour after the score; describe first, then score
+FAIL: Delivery: no evidence cited: Really smart engineer, always delivers.
+FAIL: Code review: no evidence cited: Did a lot of reviews this half.
+FAIL: Collaboration: no evidence cited: Was out sick for a week in October but caught up fast.
+FAIL: line 15: 'sick' is a personal matter; keep it out of written evidence
