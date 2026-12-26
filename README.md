@@ -80,6 +80,7 @@ Use `docsite` to see what docs a project already has. Use `archdocs` to write th
 | Skill | What it does |
 |---|---|
 | [`scope-estimate`](skills/scope-estimate/SKILL.md) | Turns a client's scope document into an estimate that holds up line by line. Every requirement is numbered and must be estimated, out of scope or a question for the client. Every work item states its assumption and a low, likely and high. A script checks the coverage and works out P50, P80 and P90. See [a made-up clinic estimate](skills/scope-estimate/examples/clinic-booking/README.md). |
+| [`client-update`](skills/client-update/SKILL.md) | Writes a weekly client update from merged PRs, releases and tickets, each line linked. A script checks that no client-facing item is missing and nothing internal leaks: private hosts, tokens, WIP notes or names on a deny list. See [a week of ratified](skills/client-update/examples/ratified-week/README.md). |
 
 ### Migrations
 
@@ -92,7 +93,6 @@ Use `docsite` to see what docs a project already has. Use `archdocs` to write th
 | Skill | What it does |
 |---|---|
 | [`growth-evidence`](skills/growth-evidence/SKILL.md) | Gathers one person's PRs, reviews and tickets into numbered evidence for a 1:1 or review, and checks the notes: every claim cites an item, behaviour comes before the score, no personal matters. Everything stays local. See [a made-up engineer's half-year](skills/growth-evidence/examples/made-up-team/README.md). |
-| [`client-update`](skills/client-update/SKILL.md) | Writes a weekly client update from merged PRs, releases and tickets, each line linked. A script checks that no client-facing item is missing and nothing internal leaks: private hosts, tokens, WIP notes or names on a deny list. See [a week of ratified](skills/client-update/examples/ratified-week/README.md). |
 
 ### Code review
 
