@@ -41,9 +41,9 @@ Then ask your agent for a task that a skill covers, for example "start the archi
 | Skill | What it does |
 |---|---|
 | [`docsite`](skills/docsite/SKILL.md) | Builds one searchable offline site from docs spread across repos, folders, Confluence and Office files. Then it reports the gaps: missing kinds of docs, broken links, undefined IDs and abbreviations, undocumented components and config keys, and stale or orphaned pages. |
-| [`archdocs`](skills/archdocs/SKILL.md) | Writes and maintains an architecture docs repo from the code. Every claim cites code as `service:path:line`, pinned to a commit. `check` verifies the citations in CI, and `repin` moves them when the code changes. |
+| [`archdocs`](skills/archdocs/SKILL.md) | Writes and maintains an architecture docs repo from the code. Every claim cites code as `service:path:line`, pinned to a commit. `check` verifies the citations in CI, and `repin` moves them when the code changes. `build` hands the pages to `docsite` for the site. |
 
-Use `docsite` to see what docs a project already has. Use `archdocs` to write the architecture docs it should have.
+Use `docsite` to see what docs a project already has. Use `archdocs` to write the architecture docs it should have. `docsite` builds every site, so both look and search the same.
 
 ### Writing
 
