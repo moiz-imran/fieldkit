@@ -11,8 +11,9 @@ fieldkit is a collection of agent skills (`skills/<name>/SKILL.md`) for code rev
 | Path | What it holds |
 |---|---|
 | `skills/<name>/SKILL.md` | The skill itself: YAML front matter (`name`, `description`) and the instructions an agent follows. |
-| `skills/archdocs/` | `scripts/archdocs.py` (CLI), `scripts/render.py` (site renderer), `assets/`, `tests/test_archdocs.py`, `README.md`. |
-| `skills/docsite/` | `scripts/docsite.py` (CLI), `assets/`, `references/`, `tests/test_docsite.py`. |
+| `skills/archdocs/` | `scripts/archdocs.py` (CLI), `assets/archdocs.example.json`, `tests/test_archdocs.py`, `README.md`. Its `build` links citations, then runs docsite for the site. |
+| `skills/docsite/` | `scripts/docsite.py` (CLI), `assets/` (the one site CSS and JS), `references/`, `tests/test_docsite.py`. Builds every site, archdocs' included. |
+| `skills/takeover-audit/` | `scripts/audit.py` (scan and check), `references/report.md` (template), `examples/umami/` (a real run), `tests/test_audit.py`, `README.md`. |
 | `skills/agent-ready/` | `scripts/agent-ready.py` (score), `examples/` (real runs), `tests/test_agent_ready.py`, `README.md`. |
 | `skills/cross-review/` | `SKILL.md` and `references/backend.md`, `references/frontend.md` baselines. No scripts. |
 | `skills/spec-writing/` | `SKILL.md` only. |
@@ -32,10 +33,11 @@ There is no install step, build, linter or type checker in this repo. Python 3.9
 # Tests (plain assert scripts, print "ok", exit 0 on success)
 python3 -I skills/archdocs/tests/test_archdocs.py
 python3 -I skills/docsite/tests/test_docsite.py
+python3 -I skills/takeover-audit/tests/test_audit.py
 python3 -I skills/agent-ready/tests/test_agent_ready.py
 
 # Syntax check of every script
-python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/agent-ready/scripts/agent-ready.py skills/talk-deck/share_build.py
+python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/talk-deck/share_build.py
 
 # Skill front matter and relative links in tracked Markdown (prints "ok")
 python3 -I .github/scripts/check_content.py

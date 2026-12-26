@@ -1,6 +1,6 @@
 # fieldkit
 
-Agent skills for code review, agent readiness, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
+Agent skills for code review, codebase takeovers, agent readiness, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
 
 [![CI](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml/badge.svg)](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -41,9 +41,9 @@ Then ask your agent for a task that a skill covers, for example "start the archi
 | Skill | What it does |
 |---|---|
 | [`docsite`](skills/docsite/SKILL.md) | Builds one searchable offline site from docs spread across repos, folders, Confluence and Office files. Then it reports the gaps: missing kinds of docs, broken links, undefined IDs and abbreviations, undocumented components and config keys, and stale or orphaned pages. |
-| [`archdocs`](skills/archdocs/SKILL.md) | Writes and maintains an architecture docs repo from the code. Every claim cites code as `service:path:line`, pinned to a commit. `check` verifies the citations in CI, and `repin` moves them when the code changes. |
+| [`archdocs`](skills/archdocs/SKILL.md) | Writes and maintains an architecture docs repo from the code. Every claim cites code as `service:path:line`, pinned to a commit. `check` verifies the citations in CI, and `repin` moves them when the code changes. `build` hands the pages to `docsite` for the site. |
 
-Use `docsite` to see what docs a project already has. Use `archdocs` to write the architecture docs it should have.
+Use `docsite` to see what docs a project already has. Use `archdocs` to write the architecture docs it should have. `docsite` builds every site, so both look and search the same.
 
 ### Writing
 
@@ -56,6 +56,12 @@ Use `docsite` to see what docs a project already has. Use `archdocs` to write th
 | Skill | What it does |
 |---|---|
 | [`talk-deck`](skills/talk-deck/SKILL.md) | Designs and builds an animated talk as a static web deck. Each talk gets its own visual world, with one movement per click, a presenter view, speaker notes, cues and a Play mode. It works in stages: outline, concept, storyboard, then build. `share_build.py` makes a copy with the notes removed, for sharing. See [a deck built with it](https://moiz-imran.github.io/agent-workflow/deck/). |
+
+### Codebase takeovers
+
+| Skill | What it does |
+|---|---|
+| [`takeover-audit`](skills/takeover-audit/SKILL.md) | Audits a codebase you are taking over. A script measures size, dependencies, tests, CI, committed secrets, hotspots and areas only one person knows, offline. Then the agent writes a risk register where every risk cites a file and line, a first-30-days plan and questions for the previous team, and `check` verifies every citation. See [a run on umami](skills/takeover-audit/examples/umami/report.md). |
 
 ### Working with agents
 
@@ -77,7 +83,7 @@ A skill is a folder with a `SKILL.md` file. The agent reads its `description` an
 
 ### Requirements
 
-- Python 3.9 or later for the `archdocs`, `docsite` and `agent-ready` scripts. They use the standard library only.
+- Python 3.9 or later for the `archdocs`, `docsite`, `takeover-audit` and `agent-ready` scripts. They use the standard library only.
 - The scripts read local files only and never use the network. Your agent gets the content: it clones repos and fetches Confluence or Drive pages with the tools you have connected. Without an agent, export or clone the content first.
 - `docsite` can't read Word, PDF, PowerPoint or Excel files itself. Your agent converts them with a document skill, or with `pandoc` or `markitdown`.
 
