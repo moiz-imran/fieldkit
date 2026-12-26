@@ -16,6 +16,7 @@ fieldkit is a collection of agent skills (`skills/<name>/SKILL.md`) for code rev
 | `skills/takeover-audit/` | `scripts/audit.py` (scan and check), `references/report.md` (template), `examples/umami/` (a real run), `tests/test_audit.py`, `README.md`. |
 | `skills/agent-ready/` | `scripts/agent-ready.py` (score), `examples/` (real runs), `tests/test_agent_ready.py`, `README.md`. |
 | `skills/break-it/` | `scripts/break-it.py` (gate and run), `examples/ticket-triage/` (a full run), `tests/test_break_it.py`, `README.md`. |
+| `skills/scope-estimate/` | `scripts/scope-estimate.py` (lines and check), `references/estimate.md` (template), `examples/clinic-booking/`, `tests/test_scope_estimate.py`, `README.md`. |
 | `skills/cross-review/` | `SKILL.md` and `references/backend.md`, `references/frontend.md` baselines. No scripts. |
 | `skills/spec-writing/` | `SKILL.md` only. |
 | `skills/talk-deck/` | `template/` (starter deck), `examples/thread-flow/` (a finished deck), `share_build.py` (strips speaker notes). |
@@ -37,9 +38,10 @@ python3 -I skills/docsite/tests/test_docsite.py
 python3 -I skills/takeover-audit/tests/test_audit.py
 python3 -I skills/agent-ready/tests/test_agent_ready.py
 python3 -I skills/break-it/tests/test_break_it.py
+python3 -I skills/scope-estimate/tests/test_scope_estimate.py
 
 # Syntax check of every script
-python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/break-it/scripts/break-it.py skills/talk-deck/share_build.py
+python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/break-it/scripts/break-it.py skills/scope-estimate/scripts/scope-estimate.py skills/talk-deck/share_build.py
 
 # Skill front matter and relative links in tracked Markdown (prints "ok")
 python3 -I .github/scripts/check_content.py

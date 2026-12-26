@@ -1,0 +1,8 @@
+9 items cover 10 of 13 scope lines; 0 parked as out of scope or questions.
+Totals: P50 39.7 days, P80 41.7, P90 42.8 (sum of likely 39.0, every item at its high 60.0).
+warn: E-08: high is 12x low; split the item or turn the unknown into a question
+FAIL: S-05 (scope line 11) is not estimated, out of scope or a question: Patients can join a waitlist for a full day and get a text when a slot
+FAIL: S-10 (scope line 22) is not estimated, out of scope or a question: The deposit is refunded automatically when a patient cancels 24 hours 
+FAIL: S-13 (scope line 28) is not estimated, out of scope or a question: Reports on bookings, cancellations and no-shows per clinic each month
+FAIL: Totals says P80 44 days; the items give 41.7
+FAIL: Totals says P90 47 days; the items give 42.8
