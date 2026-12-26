@@ -1,6 +1,6 @@
 {
   "name": "fieldkit",
-  "description": "Agent skills for code review, codebase takeovers, architecture docs, doc sites, spec writing and talk decks.",
+  "description": "Agent skills for code review, codebase takeovers, agent readiness, architecture docs, doc sites, spec writing and talk decks.",
   "version": "1.0.1",
   "author": {
     "name": "Moiz Imran",
@@ -13,6 +13,7 @@
     "skills",
     "code-review",
     "code-audit",
+    "agents-md",
     "documentation",
     "arc42",
     "specs",

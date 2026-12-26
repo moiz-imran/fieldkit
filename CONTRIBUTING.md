@@ -24,7 +24,8 @@ CI runs the same checks:
 python3 -I skills/archdocs/tests/test_archdocs.py
 python3 -I skills/docsite/tests/test_docsite.py
 python3 -I skills/takeover-audit/tests/test_audit.py
-python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/talk-deck/share_build.py
+python3 -I skills/agent-ready/tests/test_agent_ready.py
+python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/talk-deck/share_build.py
 python3 -I -m json.tool .claude-plugin/plugin.json >/dev/null
 python3 -I -m json.tool .claude-plugin/marketplace.json >/dev/null
 python3 -I .github/scripts/check_content.py
