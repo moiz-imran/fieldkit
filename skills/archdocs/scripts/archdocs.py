@@ -6,7 +6,7 @@ Everything is driven by archdocs.json at the docs repo root. Standard library on
   archdocs.py check [--dir D] [--docs-only]  structure, citations, links, IDs, secrets; exit 1 on a failure
   archdocs.py pin   [--dir D]           set each service's pin to its ref (first time, or a deliberate jump)
   archdocs.py repin [--dir D] [--write] move line citations from the pins to each ref, then update the pins
-  archdocs.py build [--dir D]           render the site into site/ with code links
+  archdocs.py build [--dir D] [--docsite PATH]  link the code citations, then build site/ with the docsite skill
 """
 import argparse, collections, json, os, re, shutil, subprocess, sys
 from pathlib import Path
@@ -342,12 +342,30 @@ def cmd_build(a):
         if fp.is_file() and fp.suffix not in (".md", ".zip") and not SKIP & set(rel.parts) and rel.name != "archdocs.json":
             (stage / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(fp, stage / rel)
-    sys.path.insert(0, str(Path(__file__).parent))
-    import render
+    script = a.docsite or Path(__file__).parents[2] / "docsite" / "scripts" / "docsite.py"
+    if not Path(script).exists():
+        sys.exit(f"Staged the linked pages in {stage}, but the docsite skill was not found at {script}.\n"
+                 "docsite builds the site. Install it next to archdocs, or pass --docsite PATH/TO/docsite.py.")
     pins = " · ".join(f"{al} {sv['pin'][:9]}" for al, sv in c["_svc"].items() if sv.get("pin"))
-    from datetime import date
-    n = render.build_site(stage, d / "site", c, f"Built {date.today()} · {pins}", SKILL / "assets")
-    print(f"Built {n} pages.")
+    home = stage / "01-introduction-and-goals" / "index.md"
+    site_cfg = {
+        "title": c.get("title", "Architecture"),
+        "home": home.relative_to(ws).as_posix() if home.exists() else None,
+        "sources": [{"path": "staged", "label": "docs", "type": "docs", "git_dates": False}],
+        "ids": c["ids"],
+        "nav": "folders", "health": False, "mermaid": True, "footer": pins,
+        "kinds": {}, "expect": [], "orphans": False,
+    }
+    (ws / "docsite.json").write_text(json.dumps(site_cfg, indent=2) + "\n")
+    for step in ("ingest", "build"):
+        r = subprocess.run([sys.executable, "-I", str(script), step, "--config", str(ws / "docsite.json")],
+                           capture_output=True, text=True)
+        if r.returncode:
+            sys.exit(f"docsite {step} failed:\n{r.stdout}{r.stderr}")
+    shutil.rmtree(d / "site", ignore_errors=True)
+    shutil.move(str(ws / "site"), str(d / "site"))
+    n = sum(1 for _ in (d / "site").rglob("*.html"))
+    print(f"Built {n} pages with docsite.")
     print(f"Site: {d / 'site/index.html'}. Publish target: {c.get('publish', {}).get('target', 'not set')} (ask first).")
 
 
@@ -358,6 +376,7 @@ def main():
     ap.add_argument("--title")
     ap.add_argument("--service", action="append", help="init: ALIAS=PATH[=URL], repeatable")
     ap.add_argument("--write", action="store_true", help="repin: apply the changes")
+    ap.add_argument("--docsite", type=Path, help="build: path to docsite.py (default: the docsite skill next to this one)")
     ap.add_argument("--docs-only", action="store_true",
                     help="check: skip pins and code citations, so it runs without the service repos (CI)")
     a = ap.parse_args()

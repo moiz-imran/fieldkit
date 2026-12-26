@@ -43,8 +43,16 @@ with tempfile.TemporaryDirectory() as t:
     assert "<code>orders-api:svc.py:5-6</code></a>" in html  # code span inside the link renders
     site = d / "site"
     assert not (site / "_health").exists() and not (site / "README.html").exists()
-    assert (site / "05-building-block-view/index.html").exists() and "Requirements overview" in (site / "index.html").read_text()
+    assert (site / "docs/05-building-block-view/index.html").exists() and "Requirements overview" in (site / "index.html").read_text()
     assert (d / "archdocs.json").exists() and not (site / "archdocs.json").exists()
     nav = (site / "assets/nav.js").read_text()
     assert "1. Introduction and goals" in nav and "12. Glossary" in nav and nav.count("12. Glossary") == 1
+    assert "Documentation health" not in nav and "Home" not in nav  # an architecture site, not a gap report
+    page = (site / "docs/09-architecture-decisions/index.html").read_text()
+    assert 'class="kicker">' not in page or "9. Architecture decisions" in page  # an index page has no section kicker
+    blocks = (site / "docs/05-building-block-view/index.html").read_text()
+    assert "Built " in blocks and "orders-api " in blocks  # footer names the pinned commit
+    # build needs the docsite skill; a wrong path stops with a clear message
+    r = run("build", "--dir", str(d), "--docsite", str(t / "missing.py"))
+    assert r.returncode != 0 and "docsite" in r.stderr, r.stderr
 print("ok")
