@@ -1,0 +1,1 @@
+ok: 4 phases own 93 sites (phase 1: 0, phase 2: 10, phase 3: 67, phase 4: 16)

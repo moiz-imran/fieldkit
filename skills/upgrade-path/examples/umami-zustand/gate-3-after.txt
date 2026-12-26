@@ -1,0 +1,52 @@
+FAIL: src/store/app.ts:66 still uses `<store> (passed as a value)`
+FAIL: src/store/cache.ts:9 still uses `<store> (passed as a value)`
+FAIL: src/store/dashboard.ts:22 still uses `<store> (passed as a value)`
+FAIL: src/store/replays.ts:27 still uses `<store> (passed as a value)`
+FAIL: src/store/version.ts:55 still uses `<store> (passed as a value)`
+FAIL: src/store/websites.ts:35 still uses `<store> (passed as a value)`
+FAIL: src/store/app.test.ts:13 still uses `<store>.getState(...)`
+FAIL: src/store/app.test.ts:18 still uses `<store>.getState(...)`
+FAIL: src/store/app.test.ts:25 still uses `<store>.getState(...)`
+FAIL: src/store/app.test.ts:35 still uses `<store>.getState(...)`
+FAIL: src/store/app.test.ts:44 still uses `<store>.getState(...)`
+FAIL: src/store/app.test.ts:54 still uses `<store>.getState(...)`
+FAIL: src/store/app.test.ts:61 still uses `<store>.getState(...)`
+FAIL: src/store/cache.test.ts:11 still uses `<store>.getState(...)`
+FAIL: src/store/cache.test.ts:18 still uses `<store>.getState(...)`
+FAIL: src/store/cache.test.ts:26 still uses `<store>.getState(...)`
+FAIL: src/store/cache.test.ts:31 still uses `<store>.getState(...)`
+FAIL: src/store/dashboard.test.ts:12 still uses `<store>.getState(...)`
+FAIL: src/store/dashboard.test.ts:20 still uses `<store>.getState(...)`
+FAIL: src/store/dashboard.ts:19 still uses `<store>.getState(...)`
+FAIL: src/store/replays.test.ts:15 still uses `<store>.getState(...)`
+FAIL: src/store/replays.test.ts:27 still uses `<store>.getState(...)`
+FAIL: src/store/replays.ts:20 still uses `<store>.getState(...)`
+FAIL: src/store/version.test.ts:39 still uses `<store>.getState(...)`
+FAIL: src/store/version.test.ts:53 still uses `<store>.getState(...)`
+FAIL: src/store/version.test.ts:66 still uses `<store>.getState(...)`
+FAIL: src/store/version.test.ts:77 still uses `<store>.getState(...)`
+FAIL: src/store/version.ts:18 still uses `<store>.getState(...)`
+FAIL: src/store/websites.test.ts:24 still uses `<store>.getState(...)`
+FAIL: src/store/websites.test.ts:34 still uses `<store>.getState(...)`
+FAIL: src/store/websites.test.ts:44 still uses `<store>.getState(...)`
+FAIL: src/store/websites.test.ts:53 still uses `<store>.getState(...)`
+FAIL: src/store/websites.test.ts:62 still uses `<store>.getState(...)`
+FAIL: src/store/websites.test.ts:71 still uses `<store>.getState(...)`
+FAIL: src/store/websites.test.ts:79 still uses `<store>.getState(...)`
+FAIL: src/store/websites.test.ts:88 still uses `<store>.getState(...)`
+FAIL: src/store/app.test.ts:7 still uses `<store>.setState(...)`
+FAIL: src/store/app.ts:42 still uses `<store>.setState(...)`
+FAIL: src/store/app.ts:46 still uses `<store>.setState(...)`
+FAIL: src/store/app.ts:51 still uses `<store>.setState(...)`
+FAIL: src/store/app.ts:55 still uses `<store>.setState(...)`
+FAIL: src/store/app.ts:59 still uses `<store>.setState(...)`
+FAIL: src/store/app.ts:63 still uses `<store>.setState(...)`
+FAIL: src/store/cache.test.ts:5 still uses `<store>.setState(...)`
+FAIL: src/store/cache.ts:6 still uses `<store>.setState(...)`
+FAIL: src/store/dashboard.test.ts:5 still uses `<store>.setState(...)`
+FAIL: src/store/dashboard.ts:17 still uses `<store>.setState(...)`
+FAIL: src/store/replays.test.ts:5 still uses `<store>.setState(...)`
+FAIL: src/store/replays.ts:16 still uses `<store>.setState(...)`
+FAIL: src/store/replays.ts:23 still uses `<store>.setState(...)`
+FAIL: ... and 17 more
+phase 3: 67 sites left in phases 1 to 3, 16 in later phases.

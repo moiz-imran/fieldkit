@@ -1,0 +1,65 @@
+diff --git a/src/components/hooks/useGlobalState.ts b/src/components/hooks/useGlobalState.ts
+index 6f21226b..ff607979 100644
+--- a/src/components/hooks/useGlobalState.ts
++++ b/src/components/hooks/useGlobalState.ts
+@@ -1,6 +1,6 @@
+-import { create } from 'zustand';
++import { createStore } from '@/lib/store';
+ 
+-const store = create(() => ({}));
++const store = createStore<Record<string, any>>(() => ({}));
+ 
+ const useGlobalState = (key: string, value?: any) => {
+   if (value !== undefined && store.getState()[key] === undefined) {
+diff --git a/src/components/hooks/useModified.ts b/src/components/hooks/useModified.ts
+index ea88888a..e49e11eb 100644
+--- a/src/components/hooks/useModified.ts
++++ b/src/components/hooks/useModified.ts
+@@ -1,6 +1,6 @@
+-import { create } from 'zustand';
++import { createStore } from '@/lib/store';
+ 
+-const store = create(() => ({}));
++const store = createStore<Record<string, any>>(() => ({}));
+ 
+ export function touch(key: string) {
+   store.setState({ [key]: Date.now() });
+diff --git a/src/lib/store.ts b/src/lib/store.ts
+new file mode 100644
+index 00000000..10e179f5
+--- /dev/null
++++ b/src/lib/store.ts
+@@ -0,0 +1,33 @@
++import { useSyncExternalStore } from 'react';
++
++type Listener = () => void;
++
++export interface Store<T> {
++  <U = T>(selector?: (state: T) => U): U;
++  getState: () => T;
++  setState: (next: Partial<T> | ((state: T) => Partial<T> | T)) => void;
++  subscribe: (listener: Listener) => () => void;
++}
++
++export function createStore<T extends object>(init: () => T): Store<T> {
++  let state = init();
++  const listeners = new Set<Listener>();
++
++  const getState = () => state;
++  const setState: Store<T>['setState'] = next => {
++    const patch = typeof next === 'function' ? next(state) : next;
++    if (Object.is(patch, state)) return;
++    state = { ...state, ...patch };
++    listeners.forEach(listener => listener());
++  };
++  const subscribe = (listener: Listener) => {
++    listeners.add(listener);
++    return () => listeners.delete(listener);
++  };
++
++  function useStore<U = T>(selector: (s: T) => U = s => s as unknown as U): U {
++    return useSyncExternalStore(subscribe, () => selector(state), () => selector(state));
++  }
++
++  return Object.assign(useStore, { getState, setState, subscribe }) as Store<T>;
++}

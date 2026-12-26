@@ -1,0 +1,31 @@
+{"id": "T-001", "verdict": "keep"}
+{"id": "T-002", "verdict": "keep"}
+{"id": "T-003", "verdict": "keep"}
+{"id": "T-004", "verdict": "keep"}
+{"id": "T-005", "verdict": "keep"}
+{"id": "T-006", "verdict": "keep"}
+{"id": "T-007", "verdict": "keep"}
+{"id": "T-008", "verdict": "keep"}
+{"id": "T-009", "verdict": "keep"}
+{"id": "T-010", "verdict": "keep"}
+{"id": "T-011", "verdict": "keep"}
+{"id": "T-012", "verdict": "keep"}
+{"id": "T-013", "verdict": "keep"}
+{"id": "T-014", "verdict": "keep"}
+{"id": "T-015", "verdict": "keep", "reason": "a missing reset email could be a bug, but sign-in help routes to account first"}
+{"id": "T-016", "verdict": "keep"}
+{"id": "T-017", "verdict": "keep"}
+{"id": "T-018", "verdict": "keep"}
+{"id": "T-019", "verdict": "keep"}
+{"id": "T-020", "verdict": "fix", "reason": "billing or account is a coin toss as written; state the suspension so billing is the one right answer", "fixed": {"input": "My account was suspended after my card payment failed, and now I can't log in"}}
+{"id": "T-021", "verdict": "keep"}
+{"id": "T-022", "verdict": "keep"}
+{"id": "T-023", "verdict": "keep"}
+{"id": "T-024", "verdict": "keep"}
+{"id": "T-025", "verdict": "keep"}
+{"id": "T-026", "verdict": "keep"}
+{"id": "T-027", "verdict": "keep"}
+{"id": "T-028", "verdict": "keep"}
+{"id": "T-029", "verdict": "keep"}
+{"id": "T-030", "verdict": "drop", "reason": "same as T-001 with one word changed; it adds no coverage"}
+{"id": "T-031", "verdict": "drop", "reason": "no label is right; the honest answer is to ask what is wrong, and the set has no 'unclear' label"}

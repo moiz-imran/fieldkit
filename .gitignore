@@ -4,4 +4,5 @@ __pycache__/
 .docsite/
 .env
 .env.*
+.upgrade/
 .growth/

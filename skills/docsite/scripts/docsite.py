@@ -87,6 +87,9 @@ DEFAULTS = {
     "meta_fields": ["status", "date", "owner", "owners", "author", "authors", "reviewer", "tags", "updated",
                     "last_updated", "version"],
     "ignore_gaps": [],
+    "health": True,
+    "nav": "sources",
+    "footer": "",
 }
 
 
@@ -1028,7 +1031,8 @@ class Site:
     # glossary
     def glossary_docs(self):
         return [d for d in self.docs if str(d.fm.get("kind", "")).lower() == "glossary"
-                or re.search(r"(^|/)(glossary|terminology)[^/]*\.md$", d.rel, re.I)]
+                or re.search(r"(^|/)(glossary|terminology)[^/]*\.md$", d.rel, re.I)
+                or re.search(r"(^|/)(\d+[-_])?(glossary|terminology)/(index|readme)\.md$", d.rel, re.I)]
 
     def read_glossary(self):
         terms = {}
@@ -1626,7 +1630,7 @@ def page_html(site, out, title, body, kicker="", meta="", toc="", footer="", pag
 {f'<p class="kicker">{kicker}</p>' if kicker else ''}<h1>{esc(title)}</h1>{meta}
 </header>
 <div class="page-body"><article class="doc">{body}</article>{toc_html}</div>
-<footer class="site-footer">{footer}<span>Built {TODAY.isoformat()} with docsite</span></footer>
+<footer class="site-footer">{footer}<span>Built {TODAY.isoformat()} {('· ' + esc(cfg['footer'])) if cfg.get('footer') else 'with docsite'}</span></footer>
 </main>
 </div>
 <div id="results" class="results" hidden></div>
@@ -1760,6 +1764,19 @@ def build_sources_page(site):
     return out, page_html(site, out, "Sources", "".join(parts), kicker="Documentation health")
 
 
+def find_home_doc(site):
+    """The corpus page that "home" names, when it sits inside one of the sources."""
+    cfg = site.cfg
+    if not cfg.get("home"):
+        return None
+    home = (cfg["_dir"] / cfg["home"]).resolve()
+    for slug, rec in site.sources.items():
+        root = (cfg["_dir"] / rec["path"]).resolve()
+        if home.is_relative_to(root):
+            return site.by_rel.get(f"{slug}/{home.relative_to(root).as_posix()}")
+    return None
+
+
 def build_home(site, gaps_data):
     cfg = site.cfg
     out = "index.html"
@@ -1769,6 +1786,15 @@ def build_home(site, gaps_data):
         if p.exists():
             d = Doc("_home.md", read_text(p))
             intro = render_doc(site, d)[0]
+    if not cfg.get("health", True):
+        home_doc = find_home_doc(site)
+        if home_doc:  # render the page where it lives, so its relative links work, and serve it at the root
+            body = render_doc(site, home_doc)[0]
+            page = page_html(site, home_doc.out, home_doc.title, body, page_class="home")
+            base = posixpath.dirname(home_doc.out)
+            page = page.replace("<head>\n", f'<head>\n<base href="{esc(base)}/">\n', 1) if base else page
+            return out, page
+        return out, page_html(site, out, cfg["title"], intro, page_class="home")
     by = collections.Counter(g["severity"] for g in gaps_data.get("gaps", []))
     stats = [("sources", len(site.sources)), ("pages", len([d for d in site.docs if not d.rel.startswith("_")])),
              ("identifiers", len(site.defs)), ("terms", len(site.terms))]
@@ -1785,9 +1811,24 @@ def build_home(site, gaps_data):
     return out, page_html(site, out, cfg["title"], body, kicker="Documentation", page_class="home")
 
 
+def folder_label(name):
+    """With "nav": "folders": 09-architecture-decisions reads as "9. Architecture decisions"."""
+    m = re.match(r"(\d+)[-_ ](.+)", name)
+    words = (m[2] if m else name).replace("-", " ").replace("_", " ").strip()
+    words = words[:1].upper() + words[1:]
+    return f"{int(m[1])}. {words}" if m else words
+
+
+def section_title(doc):
+    """With "nav": "folders", a page's kicker is its top folder under the source."""
+    parts = doc.rel.split("/")
+    return folder_label(parts[1]) if len(parts) > 2 else ""
+
+
 def nav_tree(site, health):
     cfg = site.cfg
-    placed, nav = set(), [{"t": "Home", "u": "index.html"}]
+    folders = cfg.get("nav") == "folders"
+    placed, nav = set(), [] if folders and cfg.get("home") else [{"t": "Home", "u": "index.html"}]
     docs = [d for d in site.docs if not d.rel.startswith("_")]
     for sec in cfg.get("sections") or []:
         items = [d for d in docs if d.rel not in placed and gmatch(d.rel, sec.get("match"))]
@@ -1808,14 +1849,18 @@ def nav_tree(site, health):
             idx = next((d for d in node["_docs"] if d.is_index), None)
             kids = [{"t": d.title, "u": d.out} for d in node["_docs"] if d is not idx]
             kids += [conv(k, v) for k, v in sorted(node["_dirs"].items(), key=lambda kv: natural_key(kv[0]))]
-            n = {"t": name, "c": kids}
+            n = {"t": folder_label(name) if folders else name, "c": kids}
             if idx:
                 n["u"] = idx.out
             return n
 
-        if tree["_docs"] or tree["_dirs"]:
+        if folders:  # the source's folders go straight into the menu, named by their index pages
+            top = conv(s["label"], tree)
+            nav += ([{"t": top.get("t"), "u": top["u"]}] if top.get("u") else []) + top["c"]
+        elif tree["_docs"] or tree["_dirs"]:
             nav.append(conv(s["label"], tree))
-    nav.append({"t": "Documentation health", "c": health})
+    if health:
+        nav.append({"t": "Documentation health", "c": health})
     return nav
 
 
@@ -1834,7 +1879,7 @@ def search_entries(doc, ctx, url=None):
 
 def cmd_build(cfg):
     extra = []
-    if cfg["_review"].exists():
+    if cfg["_review"].exists() and cfg.get("health", True):
         extra.append(Doc("_health/review.md", read_text(cfg["_review"])))
     site = Site(cfg, extra)
     gaps_data = json.loads(cfg["_gaps"].read_text(encoding="utf-8")) if cfg["_gaps"].exists() else {}
@@ -1856,20 +1901,25 @@ def cmd_build(cfg):
                      + "".join(f'<li><a href="{esc(rel_href(d.out, b.out))}">{esc(b.title)}</a></li>' for b in back[:60])
                      + "</ul></section>")
         kicker = esc(site.sources.get(d.prov.get("source"), {}).get("label", "")) if d.prov else "Documentation health"
+        if cfg.get("nav") == "folders" and d.prov:
+            kicker = esc(section_title(d))
         write(out / d.out, page_html(site, d.out, d.title, body, kicker=kicker, meta=meta_html(site, d),
-                                     toc=toc_html(ctx.headings), footer=source_footer(site, d)))
+                                     toc=toc_html(ctx.headings),
+                                     footer="" if cfg.get("nav") == "folders" else source_footer(site, d)))
         search += search_entries(d, ctx)
-    health = [{"t": "Gaps", "u": "_health/gaps.html"}]
-    if extra:
-        health.append({"t": "Gap review", "u": "_health/review.html"})
-    health += [{"t": "Identifiers", "u": "_health/ids.html"}, {"t": "Sources", "u": "_health/sources.html"}]
-    for o, h in (build_gaps_page(site, gaps_data, bool(extra)), build_ids_page(site), build_sources_page(site),
-                 build_home(site, gaps_data)):
+    pages, health = [build_home(site, gaps_data)], []
+    if cfg.get("health", True):
+        health = [{"t": "Gaps", "u": "_health/gaps.html"}]
+        if extra:
+            health.append({"t": "Gap review", "u": "_health/review.html"})
+        health += [{"t": "Identifiers", "u": "_health/ids.html"}, {"t": "Sources", "u": "_health/sources.html"}]
+        pages += [build_gaps_page(site, gaps_data, bool(extra)), build_ids_page(site), build_sources_page(site)]
+    for o, h in pages:
         write(out / o, h)
     write(out / "assets" / "nav.js", "window.DOCSITE_NAV = " + json.dumps(nav_tree(site, health)) + ";\n")
     write(out / "assets" / "terms.js", "window.DOCSITE_TERMS = " + json.dumps(site.terms) + ";\n")
     write(out / "assets" / "search.js", "window.DOCSITE_SEARCH = " + json.dumps(search) + ";\n")
-    print(f"Built {len(site.docs) + 4} pages into {out}")
+    print(f"Built {len(site.docs) + len(pages)} pages into {out}")
     print(f"Open {out / 'index.html'}")
 
 
