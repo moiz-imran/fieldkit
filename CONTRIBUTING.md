@@ -27,7 +27,8 @@ python3 -I skills/takeover-audit/tests/test_audit.py
 python3 -I skills/agent-ready/tests/test_agent_ready.py
 python3 -I skills/break-it/tests/test_break_it.py
 python3 -I skills/scope-estimate/tests/test_scope_estimate.py
-python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/break-it/scripts/break-it.py skills/scope-estimate/scripts/scope-estimate.py skills/talk-deck/share_build.py
+python3 -I skills/upgrade-path/tests/test_upgrade_path.py
+python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/break-it/scripts/break-it.py skills/scope-estimate/scripts/scope-estimate.py skills/upgrade-path/scripts/upgrade-path.py skills/talk-deck/share_build.py
 python3 -I -m json.tool .claude-plugin/plugin.json >/dev/null
 python3 -I -m json.tool .claude-plugin/marketplace.json >/dev/null
 python3 -I .github/scripts/check_content.py
