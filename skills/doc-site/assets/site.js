@@ -1,4 +1,4 @@
-/* docsite: menu, search, glossary terms, filters, contents highlight and diagrams. Works from file://. */
+/* doc-site: menu, search, glossary terms, filters, contents highlight and diagrams. Works from file://. */
 (function () {
   "use strict";
   var body = document.body, root = body.dataset.root || "", page = body.dataset.page || "";
@@ -25,7 +25,7 @@
       if (n.c && n.c.length) {
         var d = el("details");
         if (depth === 0) d.className = "group";
-        var key = "docsite-open:" + n.t + ":" + depth;
+        var key = "doc-site-open:" + n.t + ":" + depth;
         var saved = store(key);
         d.open = contains(n) || saved === "1" || (saved === null && depth === 0 && n.c.length <= 12);
         d.addEventListener("toggle", function () { store(key, d.open ? "1" : "0"); });

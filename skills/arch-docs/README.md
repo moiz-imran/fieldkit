@@ -1,8 +1,8 @@
-# archdocs
+# arch-docs
 
-An agent skill for writing and maintaining a project's architecture docs repo in the [arc42](https://arc42.org) structure. It scaffolds the repo, writes and updates pages from the code, checks the docs in CI and keeps code citations pinned to commits. The [docsite](../docsite/SKILL.md) skill builds the site from it.
+An agent skill for writing and maintaining a project's architecture docs repo in the [arc42](https://arc42.org) structure. It scaffolds the repo, writes and updates pages from the code, checks the docs in CI and keeps code citations pinned to commits. The [doc-site](../doc-site/SKILL.md) skill builds the site from it.
 
-Python 3.9+, standard library only. `build` needs the docsite skill next to this one, which `install.sh` sets up.
+Python 3.9+, standard library only. `build` needs the doc-site skill next to this one, which `install.sh` sets up.
 
 ## Install
 
@@ -13,18 +13,18 @@ Then ask the agent to "start the architecture docs for <project>" or "write the 
 ## Use without an agent
 
 ```bash
-S=~/.claude/skills/archdocs/scripts/archdocs.py
+S=~/.claude/skills/arch-docs/scripts/arch-docs.py
 python3 -I $S init  --dir orders-docs --title "Orders platform" \
   --service orders-api=../orders-api=https://github.com/acme/orders-api
 python3 -I $S pin   --dir orders-docs   # record each service's current commit
 python3 -I $S check --dir orders-docs   # exit 1 on a failure
 python3 -I $S repin --dir orders-docs --write   # move citations to new commits
-python3 -I $S build --dir orders-docs   # orders-docs/site/index.html, built by docsite
+python3 -I $S build --dir orders-docs   # orders-docs/site/index.html, built by doc-site
 ```
 
 ## Configure
 
-Each docs repo has an `archdocs.json` at its root. `init` writes one; `assets/archdocs.example.json` shows every field.
+Each docs repo has an `arch-docs.json` at its root. `init` writes one; `assets/arch-docs.example.json` shows every field.
 
 - `services`: the repos to build on. Each one has an alias (the citation prefix), its local path, its browse URL, the branch that counts as current, and the pinned commit.
 - `sources`: Confluence pages, folders, Jira and client documents for the agent to read.
@@ -34,16 +34,16 @@ Each docs repo has an `archdocs.json` at its root. `init` writes one; `assets/ar
 
 ## Citations
 
-Claims cite code as `alias:path:line` or `alias:path:12-18` anywhere in the text, or as `` `alias:path symbol` `` inside a code span. `check` verifies each one against the pinned commit. `build` turns each one into a link to the code at that commit, then has docsite build the site with the 12 sections as its menu.
+Claims cite code as `alias:path:line` or `alias:path:12-18` anywhere in the text, or as `` `alias:path symbol` `` inside a code span. `check` verifies each one against the pinned commit. `build` turns each one into a link to the code at that commit, then has doc-site build the site with the 12 sections as its menu.
 
 ## CI
 
-`init` copies this skill into the docs repo as `archdocs/` and adds `.github/workflows/docs-check.yml`. The workflow runs `check --docs-only` on every pull request: structure, links, IDs and secrets. It needs no service repos and no secrets.
+`init` copies this skill into the docs repo as `arch-docs/` and adds `.github/workflows/docs-check.yml`. The workflow runs `check --docs-only` on every pull request: structure, links, IDs and secrets. It needs no service repos and no secrets.
 
 Code citations are checked locally, with the service repos cloned at their `path`:
 
 ```bash
-python3 -I archdocs/scripts/archdocs.py check
+python3 -I arch-docs/scripts/arch-docs.py check
 ```
 
 ## Contents
@@ -51,6 +51,6 @@ python3 -I archdocs/scripts/archdocs.py check
 | Path | What |
 |---|---|
 | `SKILL.md` | Instructions for the agent |
-| `scripts/archdocs.py` | The commands |
-| `assets/archdocs.example.json` | The example config |
-| `tests/test_archdocs.py` | End-to-end check: `python3 -I tests/test_archdocs.py` |
+| `scripts/arch-docs.py` | The commands |
+| `assets/arch-docs.example.json` | The example config |
+| `tests/test_arch_docs.py` | End-to-end check: `python3 -I tests/test_arch_docs.py` |

@@ -11,8 +11,9 @@ fieldkit is a collection of agent skills (`skills/<name>/SKILL.md`) for code rev
 | Path | What it holds |
 |---|---|
 | `skills/<name>/SKILL.md` | The skill itself: YAML front matter (`name`, `description`) and the instructions an agent follows. |
-| `skills/archdocs/` | `scripts/archdocs.py` (CLI), `assets/archdocs.example.json`, `tests/test_archdocs.py`, `README.md`. Its `build` links citations, then runs docsite for the site. |
-| `skills/docsite/` | `scripts/docsite.py` (CLI), `assets/` (the one site CSS and JS), `references/`, `tests/test_docsite.py`. Builds every site, archdocs' included. |
+| `skills/arch-docs/` | `scripts/arch-docs.py` (CLI), `assets/arch-docs.example.json`, `tests/test_arch_docs.py`, `README.md`. Its `build` links citations, then runs doc-site for the site. |
+| `skills/doc-site/` | `scripts/doc-site.py` (CLI), `assets/` (the one site CSS and JS), `references/`, `tests/test_doc_site.py`. Builds every site, arch-docs' included. |
+| `skills/archdocs/`, `skills/docsite/` | The old names, kept until the release after 1.1.0: a `SKILL.md` that points to the new skill and a script that runs it. Delete both folders then. |
 | `skills/takeover-audit/` | `scripts/audit.py` (scan and check), `references/report.md` (template), `examples/umami/` (a real run), `tests/test_audit.py`, `README.md`. |
 | `skills/agent-ready/` | `scripts/agent-ready.py` (score), `examples/` (real runs), `tests/test_agent_ready.py`, `README.md`. |
 | `skills/break-it/` | `scripts/break-it.py` (gate and run), `examples/ticket-triage/` (a full run), `tests/test_break_it.py`, `README.md`. |
@@ -36,8 +37,8 @@ There is no install step, build, linter or type checker in this repo. Python 3.9
 
 ```bash
 # Tests (plain assert scripts, print "ok", exit 0 on success)
-python3 -I skills/archdocs/tests/test_archdocs.py
-python3 -I skills/docsite/tests/test_docsite.py
+python3 -I skills/arch-docs/tests/test_arch_docs.py
+python3 -I skills/doc-site/tests/test_doc_site.py
 python3 -I skills/takeover-audit/tests/test_audit.py
 python3 -I skills/agent-ready/tests/test_agent_ready.py
 python3 -I skills/break-it/tests/test_break_it.py
@@ -47,7 +48,7 @@ python3 -I skills/growth-evidence/tests/test_growth_evidence.py
 python3 -I skills/client-update/tests/test_client_update.py
 
 # Syntax check of every script
-python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/break-it/scripts/break-it.py skills/scope-estimate/scripts/scope-estimate.py skills/upgrade-path/scripts/upgrade-path.py skills/growth-evidence/scripts/growth-evidence.py skills/client-update/scripts/client-update.py skills/talk-deck/share_build.py
+python3 -I -m py_compile skills/arch-docs/scripts/*.py skills/doc-site/scripts/doc-site.py skills/archdocs/scripts/archdocs.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/break-it/scripts/break-it.py skills/scope-estimate/scripts/scope-estimate.py skills/upgrade-path/scripts/upgrade-path.py skills/growth-evidence/scripts/growth-evidence.py skills/client-update/scripts/client-update.py skills/talk-deck/share_build.py
 
 # Skill front matter and relative links in tracked Markdown (prints "ok")
 python3 -I .github/scripts/check_content.py
@@ -60,8 +61,8 @@ shellcheck install.sh               # CI runs it; install locally if you change 
 claude plugin validate .            # needs the Claude Code CLI
 
 # Script CLIs
-python3 -I skills/archdocs/scripts/archdocs.py --help   # init, check, pin, repin, build
-python3 -I skills/docsite/scripts/docsite.py --help     # init, ingest, gaps, build, all
+python3 -I skills/arch-docs/scripts/arch-docs.py --help   # init, check, pin, repin, build
+python3 -I skills/doc-site/scripts/doc-site.py --help     # init, ingest, gaps, build, all
 python3 -I skills/talk-deck/share_build.py <deck-folder> <new-empty-folder>
 ```
 
@@ -71,10 +72,10 @@ None of these commands use the network, an API key or a paid API.
 
 - Python scripts use the standard library only. Run them with `python3 -I`.
 - Tests are plain scripts in `skills/<name>/tests/test_<name>.py` with bare `assert` statements, not pytest.
-- A skill's scripts find their own files from `Path(__file__)`, relative to the skill folder. The `archdocs`, `docsite` and `cross-review` `SKILL.md` files call that folder `SKILL`.
+- A skill's scripts find their own files from `Path(__file__)`, relative to the skill folder. The `arch-docs`, `doc-site` and `cross-review` `SKILL.md` files call that folder `SKILL`.
 - Skill folder names are lowercase with hyphens and match the `name` in the `SKILL.md` front matter.
 - `SKILL.md` text is plain technical English with short sentences. See `skills/spec-writing/SKILL.md` for the style.
-- Commit messages and PR titles: Conventional Commits with a short lowercase subject (`feat: ...`, `fix(archdocs): ...`), then a body that says why. The squash commit takes the PR title, and release-please reads it to pick the next version.
+- Commit messages and PR titles: Conventional Commits with a short lowercase subject (`feat: ...`, `fix(arch-docs): ...`), then a body that says why. The squash commit takes the PR title, and release-please reads it to pick the next version.
 - Pick the PR type by what users get. `fix:` releases a patch, `feat:` a minor version, and `feat!:` or a `BREAKING CHANGE:` footer a major version. Use `docs:`, `test:`, `refactor:`, `ci:` or `chore:` for changes users do not get. These start no release. CI (`.github/workflows/pr-title.yml`) fails a PR whose title is not a Conventional Commit.
 
 ## Rules
@@ -84,9 +85,9 @@ None of these commands use the network, an API key or a paid API.
 - Do not add network calls to the scripts. The README promises they read local files only.
 - Keep each skill self-contained. A user can copy one `skills/<name>/` folder alone, so a skill must not read files from another skill or the repo root.
 - When you add, rename or remove a skill, update the skill tables in `README.md` and the plugin `description` and `keywords` if they list skills.
-- Do not commit `__pycache__/`, `.archdocs/`, `.docsite/` or `.upgrade/` output. `.gitignore` covers them.
-- Do not commit `__pycache__/`, `.archdocs/`, `.docsite/` or `.growth/` output, and never real people's review data. `.gitignore` covers them.
-- Do not commit `__pycache__/`, `.archdocs/`, `.docsite/` or `.client-update/` output. `.gitignore` covers them.
+- Do not commit `__pycache__/`, `.arch-docs/`, `.doc-site/` or `.upgrade/` output. `.gitignore` covers them.
+- Do not commit `__pycache__/`, `.arch-docs/`, `.doc-site/` or `.growth/` output, and never real people's review data. `.gitignore` covers them.
+- Do not commit `__pycache__/`, `.arch-docs/`, `.doc-site/` or `.client-update/` output. `.gitignore` covers them.
 - Do not run `install.sh` unless asked. It writes symlinks into the user's home folder.
 - Do not edit `version` in `.claude-plugin/plugin.json` or `CHANGELOG.md` by hand. The release PR from release-please updates both. Only the owner merges it or pushes.
 
@@ -113,7 +114,7 @@ Before you call work done:
 ## More docs
 
 - `README.md`: install, skill list, requirements and per-skill notes.
-- `skills/archdocs/README.md`: archdocs CLI use without an agent and `archdocs.json` fields.
-- `skills/docsite/references/config.md`: docsite configuration.
-- `skills/docsite/references/gap-review.md`: the docsite content review.
+- `skills/arch-docs/README.md`: arch-docs CLI use without an agent and `arch-docs.json` fields.
+- `skills/doc-site/references/config.md`: doc-site configuration.
+- `skills/doc-site/references/gap-review.md`: the doc-site content review.
 - `skills/cross-review/references/`: backend and frontend review baselines.

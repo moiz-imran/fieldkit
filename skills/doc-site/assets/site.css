@@ -1,4 +1,4 @@
-/* docsite: one stylesheet, light and dark from the same tokens */
+/* doc-site: one stylesheet, light and dark from the same tokens */
 :root {
   --bg: #ffffff; --side: #f6f7f9; --ink: #1c2330; --muted: #5d6778; --line: #e3e6eb; --soft: #f1f3f6;
   --accent: #2f5bd3; --accent-ink: #ffffff; --code: #f3f4f7;

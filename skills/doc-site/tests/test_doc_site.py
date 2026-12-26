@@ -1,4 +1,4 @@
-"""Self-check for docsite. Run: python3 -I tests/test_docsite.py  (no test framework needed)."""
+"""Self-check for doc-site. Run: python3 -I tests/test_doc_site.py  (no test framework needed)."""
 import json
 import subprocess
 import sys
@@ -6,8 +6,11 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "scripts"))
-import docsite as ds  # noqa: E402
+import importlib.util  # noqa: E402
+_spec = importlib.util.spec_from_file_location("doc_site", HERE.parent / "scripts" / "doc-site.py")
+ds = importlib.util.module_from_spec(_spec)
+sys.modules["doc_site"] = ds
+_spec.loader.exec_module(ds)
 
 
 def test_helpers():
@@ -58,7 +61,7 @@ def test_end_to_end():
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
         repo = make_project(tmp)
-        cfg_path = tmp / "ws" / "docsite.json"
+        cfg_path = tmp / "ws" / "doc-site.json"
         ds.main(["init", "--config", str(cfg_path), "--source", str(repo)])
         cfg = json.loads(cfg_path.read_text())
         cfg["ids"].append({"name": "Rule", "pattern": r"RL-\d{3}", "expect_refs": True})
@@ -107,7 +110,7 @@ def test_review_regressions():
                                      "[r]: README.md\n[r2]: absent.md\n")
         (src / "service" / "README.md").write_text("# Service\n")
         (src / "setext.md").write_text("ADR-7: Decision\n==============\n\nContext\n-------\n\nText.\n")
-        cfg_path = tmp / "ws" / "docsite.json"
+        cfg_path = tmp / "ws" / "doc-site.json"
         ds.main(["init", "--config", str(cfg_path), "--source", str(src)])
         cfg = json.loads(cfg_path.read_text())
         cfg["ids"] = [{"name": "ADR", "pattern": r"ADR-\d+"}]
@@ -132,7 +135,7 @@ def adr_page(site):
 
 
 def test_folders_layout():
-    """"nav": "folders" with "health": false: an architecture site, as archdocs builds it."""
+    """"nav": "folders" with "health": false: an architecture site, as arch-docs builds it."""
     assert ds.folder_label("09-architecture-decisions") == "9. Architecture decisions"
     assert ds.folder_label("runbooks") == "Runbooks"
     with tempfile.TemporaryDirectory() as t:
@@ -144,7 +147,7 @@ def test_folders_layout():
         (src / "09-architecture-decisions" / "index.md").write_text("# Decisions\n\nThe register.\n")
         (src / "09-architecture-decisions" / "0001-x.md").write_text("# ADR-0001: Use files\n\nA receipt is kept.\n")
         (src / "12-glossary" / "index.md").write_text("# Glossary\n\n| Term | Meaning |\n|---|---|\n| receipt | proof |\n")
-        cfg_path = tmp / "docsite.json"
+        cfg_path = tmp / "doc-site.json"
         cfg_path.write_text(json.dumps({"title": "Orders", "home": "staged/01-introduction-and-goals/index.md",
                                         "sources": [{"path": "staged", "label": "docs", "type": "docs",
                                                      "git_dates": False}],
@@ -163,6 +166,21 @@ def test_folders_layout():
         adr = (site / "docs" / "09-architecture-decisions" / "0001-x.html").read_text()
         assert 'class="kicker">9. Architecture decisions<' in adr
         assert "receipt" in (site / "assets" / "terms.js").read_text()  # 12-glossary/index.md counts as a glossary
+
+
+def test_old_default_config():
+    """With no --config, a workspace made before 1.1.0 (.docsite/docsite.json) is still found."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        src = tmp / "repo"; src.mkdir(); (src / "README.md").write_text("# Repo\n\nHello.\n")
+        script = HERE.parent / "scripts" / "doc-site.py"
+        old = tmp / ".docsite"; old.mkdir()
+        (old / "docsite.json").write_text(json.dumps({"title": "Old", "sources": [{"path": "../repo", "label": "repo"}]}))
+        r = subprocess.run([sys.executable, "-I", str(script), "ingest"], cwd=tmp, capture_output=True, text=True)
+        assert r.returncode == 0 and (old / "corpus").exists() and not (tmp / ".doc-site").exists(), r.stdout + r.stderr
+        old2 = HERE.parents[1] / "docsite" / "scripts" / "docsite.py"
+        r = subprocess.run([sys.executable, "-I", str(old2), "gaps"], cwd=tmp, capture_output=True, text=True)
+        assert r.returncode == 0 and "now doc-site" in r.stderr, r.stdout + r.stderr
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-# docsite.json
+# doc-site.json
 
-All paths are relative to the directory that holds `docsite.json`. Fields left out take their default. `kinds` and `expect` replace the defaults entirely when given, so `init` writes the defaults out for you to edit.
+All paths are relative to the directory that holds `doc-site.json`. Fields left out take their default. `kinds` and `expect` replace the defaults entirely when given, so `init` writes the defaults out for you to edit.
 
 ```json
 {
@@ -64,7 +64,7 @@ All paths are relative to the directory that holds `docsite.json`. Fields left o
 | orphans | `false` turns off the orphan page check |
 | meta_fields | Front matter keys shown as chips under a page title |
 | health | `false` leaves out the documentation-health pages and the stats on the home page, for a site that is only the docs. Default `true` |
-| nav | `folders` puts each source's folders straight into the menu, named from the folder (`09-architecture-decisions` reads "9. Architecture decisions"), and shows that name above each page. A `home` page inside a source is served as the home page. Default `sources`, a menu group per source. archdocs builds with `folders` |
+| nav | `folders` puts each source's folders straight into the menu, named from the folder (`09-architecture-decisions` reads "9. Architecture decisions"), and shows that name above each page. A `home` page inside a source is served as the home page. Default `sources`, a menu group per source. arch-docs builds with `folders` |
 | footer | Text shown after the build date, such as the commits the docs describe |
 | ignore_gaps | Accepted gaps. Each rule may give `category`, `page` (a glob) and `title` (a substring); a gap matching every field given is dropped |
 

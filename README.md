@@ -32,7 +32,7 @@ cd fieldkit && ./install.sh
 
 **3. Copy one skill.** To use one skill without the others, copy its folder from `skills/` into your agent's skills folder, for example `~/.claude/skills/` or `~/.agents/skills/`.
 
-Then ask your agent for a task that a skill covers, for example "start the architecture docs for this project" for `archdocs`.
+Then ask your agent for a task that a skill covers, for example "start the architecture docs for this project" for `arch-docs`.
 
 ## Skills
 
@@ -40,10 +40,12 @@ Then ask your agent for a task that a skill covers, for example "start the archi
 
 | Skill | What it does |
 |---|---|
-| [`docsite`](skills/docsite/SKILL.md) | Builds one searchable offline site from docs spread across repos, folders, Confluence and Office files. Then it reports the gaps: missing kinds of docs, broken links, undefined IDs and abbreviations, undocumented components and config keys, and stale or orphaned pages. |
-| [`archdocs`](skills/archdocs/SKILL.md) | Writes and maintains an architecture docs repo from the code. Every claim cites code as `service:path:line`, pinned to a commit. `check` verifies the citations in CI, and `repin` moves them when the code changes. `build` hands the pages to `docsite` for the site. |
+| [`doc-site`](skills/doc-site/SKILL.md) | Builds one searchable offline site from docs spread across repos, folders, Confluence and Office files. Then it reports the gaps: missing kinds of docs, broken links, undefined IDs and abbreviations, undocumented components and config keys, and stale or orphaned pages. |
+| [`arch-docs`](skills/arch-docs/SKILL.md) | Writes and maintains an architecture docs repo from the code. Every claim cites code as `service:path:line`, pinned to a commit. `check` verifies the citations in CI, and `repin` moves them when the code changes. `build` hands the pages to `doc-site` for the site. |
 
-Use `docsite` to see what docs a project already has. Use `archdocs` to write the architecture docs it should have. `docsite` builds every site, so both look and search the same.
+Use `doc-site` to see what docs a project already has. Use `arch-docs` to write the architecture docs it should have. `doc-site` builds every site, so both look and search the same.
+
+`arch-docs` and `doc-site` were called `archdocs` and `docsite` before 1.1.0. The old names still work until the next release: their folders hold a short `SKILL.md` that points to the new skill and a script that runs it, and both skills still read `archdocs.json` and `.docsite/docsite.json`.
 
 ### Writing
 
@@ -104,20 +106,20 @@ For the full loop, where one model builds, a fresh model reviews each round, and
 
 ## How it works and limits
 
-A skill is a folder with a `SKILL.md` file. The agent reads its `description` and loads the skill when a request matches. `archdocs`, `docsite` and `talk-deck` also ship scripts that the agent runs.
+A skill is a folder with a `SKILL.md` file. The agent reads its `description` and loads the skill when a request matches. `arch-docs`, `doc-site` and `talk-deck` also ship scripts that the agent runs.
 
 ### Requirements
 
-- Python 3.9 or later for the `archdocs`, `docsite`, `takeover-audit`, `agent-ready`, `break-it`, `scope-estimate`, `upgrade-path`, `growth-evidence` and `client-update` scripts. They use the standard library only.
+- Python 3.9 or later for the `arch-docs`, `doc-site`, `takeover-audit`, `agent-ready`, `break-it`, `scope-estimate`, `upgrade-path`, `growth-evidence` and `client-update` scripts. They use the standard library only.
 - The scripts read local files only and never use the network. Your agent gets the content: it clones repos and fetches Confluence or Drive pages with the tools you have connected. Without an agent, export or clone the content first.
-- `docsite` can't read Word, PDF, PowerPoint or Excel files itself. Your agent converts them with a document skill, or with `pandoc` or `markitdown`.
+- `doc-site` can't read Word, PDF, PowerPoint or Excel files itself. Your agent converts them with a document skill, or with `pandoc` or `markitdown`.
 
 ### Notes per skill
 
-**archdocs**
+**arch-docs**
 
 - Code links work for GitHub, GitLab and Bitbucket.
-- `init` writes a GitHub Actions workflow. On another CI system, run `python3 -I archdocs/scripts/archdocs.py check --docs-only` on each pull request.
+- `init` writes a GitHub Actions workflow. On another CI system, run `python3 -I arch-docs/scripts/arch-docs.py check --docs-only` on each pull request.
 - The folder layout is the 12 sections of [arc42](https://arc42.org), one folder each, from `01-introduction-and-goals` to `12-glossary`. Drop a section only when it does not apply, and record why.
 
 **cross-review**
@@ -125,7 +127,7 @@ A skill is a folder with a `SKILL.md` file. The agent reads its `description` an
 - Optional: the [Codex CLI](https://github.com/openai/codex) for the second-model read, and the [ponytail](https://github.com/DietrichGebert/ponytail) plugin for the simplicity angle. Without them, the agent does both itself.
 - Needs the `gh` CLI for PR targets.
 
-**docsite**
+**doc-site**
 
 - Confluence is optional. A repo with a `README` and a `docs/` folder is enough.
 
@@ -134,8 +136,8 @@ A skill is a folder with a `SKILL.md` file. The agent reads its `description` an
 Agents that work on this repo should read [`AGENTS.md`](AGENTS.md) first. [`CONTRIBUTING.md`](CONTRIBUTING.md) lists every check that CI runs. The main ones:
 
 ```bash
-python3 -I skills/archdocs/tests/test_archdocs.py
-python3 -I skills/docsite/tests/test_docsite.py
+python3 -I skills/arch-docs/tests/test_arch_docs.py
+python3 -I skills/doc-site/tests/test_doc_site.py
 python3 -I .github/scripts/check_content.py
 ```
 
