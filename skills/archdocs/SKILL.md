@@ -1,11 +1,13 @@
 ---
 name: archdocs
-description: Write and maintain a project's architecture docs repo in the arc42 structure (its 12 sections as folders, ADR and risk registers, code citations pinned to commits), configured per project in archdocs.json with the services, repositories and sources to build on. Scaffolds the repo, writes and updates pages from the code and design sources, checks structure, citations, links, IDs and secrets for CI, moves citations to new commits, writes the paired docs PR for a code PR, and builds a searchable static site. Use when asked to start, write, update, check, repin, build or publish a project's architecture docs or doc site, or to write the docs PR that pairs a code PR.
+description: Write and maintain a project's architecture docs repo in the arc42 structure (its 12 sections as folders, ADR and risk registers, code citations pinned to commits), configured per project in archdocs.json with the services, repositories and sources to build on. Scaffolds the repo, writes and updates pages from the code and design sources, checks structure, citations, links, IDs and secrets for CI, moves citations to new commits, writes the paired docs PR for a code PR, and links every citation to the code before handing the pages to the docsite skill to build the site. Use when asked to start, write, update, check, repin, build or publish a project's architecture docs or doc site, or to write the docs PR that pairs a code PR.
 ---
 
 # Archdocs
 
 `SKILL` below means this skill's directory. Standard library Python only; nothing else to install.
+
+archdocs writes and checks the docs. The [docsite](../docsite/SKILL.md) skill builds the site: `build` links each citation to the code at its pin, then runs docsite on the result. Install both, or pass `--docsite PATH/TO/docsite.py`.
 
 One `<project>-docs` repo per project, laid out as the 12 sections of [arc42](https://arc42.org). `archdocs.json` at its root says what the docs are built from. `DOCS` below is the docs repo.
 
@@ -16,7 +18,7 @@ python3 -I SKILL/scripts/archdocs.py pin   --dir DOCS   # pin each service at it
 python3 -I SKILL/scripts/archdocs.py check --dir DOCS   # exit 1 on a failure; needs the service repos
 python3 -I SKILL/scripts/archdocs.py check --docs-only --dir DOCS   # what CI runs: skips pins and code citations
 python3 -I SKILL/scripts/archdocs.py repin --dir DOCS [--write]
-python3 -I SKILL/scripts/archdocs.py build --dir DOCS   # DOCS/site/index.html
+python3 -I SKILL/scripts/archdocs.py build --dir DOCS   # DOCS/site/index.html, built by the docsite skill
 ```
 
 ## Configuration

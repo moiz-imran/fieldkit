@@ -1,6 +1,6 @@
 # fieldkit
 
-Agent skills for code review, client updates, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
+Agent skills for code review, codebase takeovers, agent readiness, evals, client estimates, migrations, engineering management, client updates, architecture docs, doc sites, spec writing and talk decks. Each skill works in Claude Code, Codex and any agent that reads `SKILL.md` files.
 
 [![CI](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml/badge.svg)](https://github.com/moiz-imran/fieldkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -41,9 +41,9 @@ Then ask your agent for a task that a skill covers, for example "start the archi
 | Skill | What it does |
 |---|---|
 | [`docsite`](skills/docsite/SKILL.md) | Builds one searchable offline site from docs spread across repos, folders, Confluence and Office files. Then it reports the gaps: missing kinds of docs, broken links, undefined IDs and abbreviations, undocumented components and config keys, and stale or orphaned pages. |
-| [`archdocs`](skills/archdocs/SKILL.md) | Writes and maintains an architecture docs repo from the code. Every claim cites code as `service:path:line`, pinned to a commit. `check` verifies the citations in CI, and `repin` moves them when the code changes. |
+| [`archdocs`](skills/archdocs/SKILL.md) | Writes and maintains an architecture docs repo from the code. Every claim cites code as `service:path:line`, pinned to a commit. `check` verifies the citations in CI, and `repin` moves them when the code changes. `build` hands the pages to `docsite` for the site. |
 
-Use `docsite` to see what docs a project already has. Use `archdocs` to write the architecture docs it should have.
+Use `docsite` to see what docs a project already has. Use `archdocs` to write the architecture docs it should have. `docsite` builds every site, so both look and search the same.
 
 ### Writing
 
@@ -57,10 +57,41 @@ Use `docsite` to see what docs a project already has. Use `archdocs` to write th
 |---|---|
 | [`talk-deck`](skills/talk-deck/SKILL.md) | Designs and builds an animated talk as a static web deck. Each talk gets its own visual world, with one movement per click, a presenter view, speaker notes, cues and a Play mode. It works in stages: outline, concept, storyboard, then build. `share_build.py` makes a copy with the notes removed, for sharing. See [a deck built with it](https://moiz-imran.github.io/agent-workflow/deck/). |
 
+### Codebase takeovers
+
+| Skill | What it does |
+|---|---|
+| [`takeover-audit`](skills/takeover-audit/SKILL.md) | Audits a codebase you are taking over. A script measures size, dependencies, tests, CI, committed secrets, hotspots and areas only one person knows, offline. Then the agent writes a risk register where every risk cites a file and line, a first-30-days plan and questions for the previous team, and `check` verifies every citation. See [a run on umami](skills/takeover-audit/examples/umami/report.md). |
+
+### Working with agents
+
+| Skill | What it does |
+|---|---|
+| [`agent-ready`](skills/agent-ready/SKILL.md) | Scores how ready a repo is for coding agents, out of 100, across instructions, feedback loops, workflow, guardrails and environment. It lints AGENTS.md or CLAUDE.md, can run and time the repo's own tests, and lists what to fix first. See [runs on umami and ratified](skills/agent-ready/README.md#examples). |
+
+### Evals
+
+| Skill | What it does |
+|---|---|
+| [`break-it`](skills/break-it/SKILL.md) | Builds an eval set for an LLM feature. One agent drafts normal, edge and adversarial cases, a second agent tries to break each one, and a script keeps the survivors: no near duplicates, enough hard cases, balanced labels, no answers that give themselves away. Then it scores any command on the set. See [a ticket-routing run](skills/break-it/examples/ticket-triage/README.md). |
+
 ### Client work
 
 | Skill | What it does |
 |---|---|
+| [`scope-estimate`](skills/scope-estimate/SKILL.md) | Turns a client's scope document into an estimate that holds up line by line. Every requirement is numbered and must be estimated, out of scope or a question for the client. Every work item states its assumption and a low, likely and high. A script checks the coverage and works out P50, P80 and P90. See [a made-up clinic estimate](skills/scope-estimate/examples/clinic-booking/README.md). |
+
+### Migrations
+
+| Skill | What it does |
+|---|---|
+| [`upgrade-path`](skills/upgrade-path/SKILL.md) | Plans a library swap or major upgrade. A script finds every use of the library, including the stores and wrappers built from it, and groups them by pattern. The agent writes phases that each own some of those patterns, with a test each, and a gate fails a phase until its sites are gone. See [replacing zustand in umami](skills/upgrade-path/examples/umami-zustand/README.md). |
+
+### Engineering management
+
+| Skill | What it does |
+|---|---|
+| [`growth-evidence`](skills/growth-evidence/SKILL.md) | Gathers one person's PRs, reviews and tickets into numbered evidence for a 1:1 or review, and checks the notes: every claim cites an item, behaviour comes before the score, no personal matters. Everything stays local. See [a made-up engineer's half-year](skills/growth-evidence/examples/made-up-team/README.md). |
 | [`client-update`](skills/client-update/SKILL.md) | Writes a weekly client update from merged PRs, releases and tickets, each line linked. A script checks that no client-facing item is missing and nothing internal leaks: private hosts, tokens, WIP notes or names on a deny list. See [a week of ratified](skills/client-update/examples/ratified-week/README.md). |
 
 ### Code review
@@ -77,7 +108,7 @@ A skill is a folder with a `SKILL.md` file. The agent reads its `description` an
 
 ### Requirements
 
-- Python 3.9 or later for the `archdocs`, `docsite` and `client-update` scripts. They use the standard library only.
+- Python 3.9 or later for the `archdocs`, `docsite`, `takeover-audit`, `agent-ready`, `break-it`, `scope-estimate`, `upgrade-path`, `growth-evidence` and `client-update` scripts. They use the standard library only.
 - The scripts read local files only and never use the network. Your agent gets the content: it clones repos and fetches Confluence or Drive pages with the tools you have connected. Without an agent, export or clone the content first.
 - `docsite` can't read Word, PDF, PowerPoint or Excel files itself. Your agent converts them with a document skill, or with `pandoc` or `markitdown`.
 

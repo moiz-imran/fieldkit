@@ -127,6 +127,44 @@ def test_review_regressions():
         assert setext.title == "ADR-7: Decision" and "ADR-7" in site.defs and (2, "Context", 3) in setext.headings
 
 
+def adr_page(site):
+    return (site / "docs" / "09-architecture-decisions" / "0001-x.html").read_text()
+
+
+def test_folders_layout():
+    """"nav": "folders" with "health": false: an architecture site, as archdocs builds it."""
+    assert ds.folder_label("09-architecture-decisions") == "9. Architecture decisions"
+    assert ds.folder_label("runbooks") == "Runbooks"
+    with tempfile.TemporaryDirectory() as t:
+        tmp = Path(t)
+        src = tmp / "staged"
+        for f in ("01-introduction-and-goals", "09-architecture-decisions", "12-glossary"):
+            (src / f).mkdir(parents=True)
+        (src / "01-introduction-and-goals" / "index.md").write_text("# Introduction\n\nThe goals. See ADR-0001.\n")
+        (src / "09-architecture-decisions" / "index.md").write_text("# Decisions\n\nThe register.\n")
+        (src / "09-architecture-decisions" / "0001-x.md").write_text("# ADR-0001: Use files\n\nA receipt is kept.\n")
+        (src / "12-glossary" / "index.md").write_text("# Glossary\n\n| Term | Meaning |\n|---|---|\n| receipt | proof |\n")
+        cfg_path = tmp / "docsite.json"
+        cfg_path.write_text(json.dumps({"title": "Orders", "home": "staged/01-introduction-and-goals/index.md",
+                                        "sources": [{"path": "staged", "label": "docs", "type": "docs",
+                                                     "git_dates": False}],
+                                        "ids": [{"name": "ADR", "pattern": r"ADR-\d{4}"}], "nav": "folders",
+                                        "health": False, "footer": "orders-api 1234567"}))
+        ds.main(["ingest", "--config", str(cfg_path)])
+        ds.main(["build", "--config", str(cfg_path)])
+        site = tmp / "site"
+        nav = json.loads((site / "assets" / "nav.js").read_text().split("=", 1)[1].rstrip(";\n"))
+        assert [n["t"] for n in nav] == ["1. Introduction and goals", "9. Architecture decisions", "12. Glossary"], nav
+        assert not (site / "_health").exists()
+        home = (site / "index.html").read_text()
+        assert "The goals." in home and 'class="stats"' not in home and "orders-api 1234567" in home
+        assert '<base href="docs/01-introduction-and-goals/">' in home and "Broken link" not in home, home
+        assert 'href="../09-architecture-decisions/0001-x.html"' in home and "Source:" not in adr_page(site)
+        adr = (site / "docs" / "09-architecture-decisions" / "0001-x.html").read_text()
+        assert 'class="kicker">9. Architecture decisions<' in adr
+        assert "receipt" in (site / "assets" / "terms.js").read_text()  # 12-glossary/index.md counts as a glossary
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

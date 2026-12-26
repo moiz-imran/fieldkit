@@ -11,8 +11,14 @@ fieldkit is a collection of agent skills (`skills/<name>/SKILL.md`) for code rev
 | Path | What it holds |
 |---|---|
 | `skills/<name>/SKILL.md` | The skill itself: YAML front matter (`name`, `description`) and the instructions an agent follows. |
-| `skills/archdocs/` | `scripts/archdocs.py` (CLI), `scripts/render.py` (site renderer), `assets/`, `tests/test_archdocs.py`, `README.md`. |
-| `skills/docsite/` | `scripts/docsite.py` (CLI), `assets/`, `references/`, `tests/test_docsite.py`. |
+| `skills/archdocs/` | `scripts/archdocs.py` (CLI), `assets/archdocs.example.json`, `tests/test_archdocs.py`, `README.md`. Its `build` links citations, then runs docsite for the site. |
+| `skills/docsite/` | `scripts/docsite.py` (CLI), `assets/` (the one site CSS and JS), `references/`, `tests/test_docsite.py`. Builds every site, archdocs' included. |
+| `skills/takeover-audit/` | `scripts/audit.py` (scan and check), `references/report.md` (template), `examples/umami/` (a real run), `tests/test_audit.py`, `README.md`. |
+| `skills/agent-ready/` | `scripts/agent-ready.py` (score), `examples/` (real runs), `tests/test_agent_ready.py`, `README.md`. |
+| `skills/break-it/` | `scripts/break-it.py` (gate and run), `examples/ticket-triage/` (a full run), `tests/test_break_it.py`, `README.md`. |
+| `skills/scope-estimate/` | `scripts/scope-estimate.py` (lines and check), `references/estimate.md` (template), `examples/clinic-booking/`, `tests/test_scope_estimate.py`, `README.md`. |
+| `skills/upgrade-path/` | `scripts/upgrade-path.py` (scan, check, gate), `examples/umami-zustand/`, `tests/test_upgrade_path.py`, `README.md`. |
+| `skills/growth-evidence/` | `scripts/growth-evidence.py` (collect and check), `examples/made-up-team/` (made-up data only), `tests/test_growth_evidence.py`, `README.md`. |
 | `skills/client-update/` | `scripts/client-update.py` (collect and check), `examples/ratified-week/`, `tests/test_client_update.py`, `README.md`. |
 | `skills/cross-review/` | `SKILL.md` and `references/backend.md`, `references/frontend.md` baselines. No scripts. |
 | `skills/spec-writing/` | `SKILL.md` only. |
@@ -32,10 +38,16 @@ There is no install step, build, linter or type checker in this repo. Python 3.9
 # Tests (plain assert scripts, print "ok", exit 0 on success)
 python3 -I skills/archdocs/tests/test_archdocs.py
 python3 -I skills/docsite/tests/test_docsite.py
+python3 -I skills/takeover-audit/tests/test_audit.py
+python3 -I skills/agent-ready/tests/test_agent_ready.py
+python3 -I skills/break-it/tests/test_break_it.py
+python3 -I skills/scope-estimate/tests/test_scope_estimate.py
+python3 -I skills/upgrade-path/tests/test_upgrade_path.py
+python3 -I skills/growth-evidence/tests/test_growth_evidence.py
 python3 -I skills/client-update/tests/test_client_update.py
 
 # Syntax check of every script
-python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/client-update/scripts/client-update.py skills/talk-deck/share_build.py
+python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/break-it/scripts/break-it.py skills/scope-estimate/scripts/scope-estimate.py skills/upgrade-path/scripts/upgrade-path.py skills/growth-evidence/scripts/growth-evidence.py skills/client-update/scripts/client-update.py skills/talk-deck/share_build.py
 
 # Skill front matter and relative links in tracked Markdown (prints "ok")
 python3 -I .github/scripts/check_content.py
@@ -72,6 +84,8 @@ None of these commands use the network, an API key or a paid API.
 - Do not add network calls to the scripts. The README promises they read local files only.
 - Keep each skill self-contained. A user can copy one `skills/<name>/` folder alone, so a skill must not read files from another skill or the repo root.
 - When you add, rename or remove a skill, update the skill tables in `README.md` and the plugin `description` and `keywords` if they list skills.
+- Do not commit `__pycache__/`, `.archdocs/`, `.docsite/` or `.upgrade/` output. `.gitignore` covers them.
+- Do not commit `__pycache__/`, `.archdocs/`, `.docsite/` or `.growth/` output, and never real people's review data. `.gitignore` covers them.
 - Do not commit `__pycache__/`, `.archdocs/`, `.docsite/` or `.client-update/` output. `.gitignore` covers them.
 - Do not run `install.sh` unless asked. It writes symlinks into the user's home folder.
 - Do not edit `version` in `.claude-plugin/plugin.json` or `CHANGELOG.md` by hand. The release PR from release-please updates both. Only the owner merges it or pushes.
