@@ -63,6 +63,9 @@ All paths are relative to the directory that holds `docsite.json`. Fields left o
 | stale_days, min_words | Thresholds for the stale and thin page checks |
 | orphans | `false` turns off the orphan page check |
 | meta_fields | Front matter keys shown as chips under a page title |
+| health | `false` leaves out the documentation-health pages and the stats on the home page, for a site that is only the docs. Default `true` |
+| nav | `folders` puts each source's folders straight into the menu, named from the folder (`09-architecture-decisions` reads "9. Architecture decisions"), and shows that name above each page. A `home` page inside a source is served as the home page. Default `sources`, a menu group per source. archdocs builds with `folders` |
+| footer | Text shown after the build date, such as the commits the docs describe |
 | ignore_gaps | Accepted gaps. Each rule may give `category`, `page` (a glob) and `title` (a substring); a gap matching every field given is dropped |
 
 ## Where an ID counts as defined
@@ -71,4 +74,4 @@ In order of precedence: a page's front matter `id`; a heading that starts with t
 
 ## Glossary
 
-A page is a glossary when its front matter has `kind: glossary`, or its file name starts with `glossary` or `terminology`. Terms are read from two-column tables, `**Term**: definition` lines, definition lists (`Term` then `: definition`) and headings followed by a paragraph. The first use of each term on every other page shows its definition on hover.
+A page is a glossary when its front matter has `kind: glossary`, its file name starts with `glossary` or `terminology`, or it is the index or README of a folder with that name (`12-glossary/index.md`). Terms are read from two-column tables, `**Term**: definition` lines, definition lists (`Term` then `: definition`) and headings followed by a paragraph. The first use of each term on every other page shows its definition on hover.
