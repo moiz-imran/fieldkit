@@ -1,6 +1,8 @@
 __pycache__/
 .DS_Store
+.arch-docs/
 .archdocs/
+.doc-site/
 .docsite/
 .env
 .env.*

@@ -6,7 +6,7 @@ body:
     id: skill
     attributes:
       label: Skill or file
-      description: For example `archdocs`, `docsite/scripts/docsite.py` or `install.sh`.
+      description: For example `arch-docs`, `doc-site/scripts/doc-site.py` or `install.sh`.
     validations:
       required: true
   - type: textarea

@@ -1,12 +1,12 @@
 # The content review
 
-The automatic checks find gaps in the shape of the documentation. This review finds gaps in what it says. Write the result to `.docsite/review.md`. The build publishes it as "Gap review" under Documentation health.
+The automatic checks find gaps in the shape of the documentation. This review finds gaps in what it says. Write the result to `.doc-site/review.md`. The build publishes it as "Gap review" under Documentation health.
 
 ## Inputs
 
-- `.docsite/gaps.json`: the automatic findings. Do not repeat them; refer to them by ID (G-012) where a finding builds on one.
-- `.docsite/state/inventory.json`: each repository's components, config keys, API specs and CI files.
-- `.docsite/corpus/`: every document as Markdown. Paths in this review are relative to it, such as `platform/docs/architecture.md`.
+- `.doc-site/gaps.json`: the automatic findings. Do not repeat them; refer to them by ID (G-012) where a finding builds on one.
+- `.doc-site/state/inventory.json`: each repository's components, config keys, API specs and CI files.
+- `.doc-site/corpus/`: every document as Markdown. Paths in this review are relative to it, such as `platform/docs/architecture.md`.
 - The source repositories themselves, read-only, to compare what the docs say with the code.
 
 Read the overview and architecture pages first, then each component's README, then decisions, specs and runbooks. On a large corpus, sample: every overview, every decision, and two to three pages per area. Say in the review what you read and what you sampled.

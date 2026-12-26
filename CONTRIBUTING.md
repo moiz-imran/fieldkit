@@ -21,8 +21,8 @@ There is no install or build step. [`AGENTS.md`](AGENTS.md) has the repo layout 
 CI runs the same checks:
 
 ```bash
-python3 -I skills/archdocs/tests/test_archdocs.py
-python3 -I skills/docsite/tests/test_docsite.py
+python3 -I skills/arch-docs/tests/test_arch_docs.py
+python3 -I skills/doc-site/tests/test_doc_site.py
 python3 -I skills/takeover-audit/tests/test_audit.py
 python3 -I skills/agent-ready/tests/test_agent_ready.py
 python3 -I skills/break-it/tests/test_break_it.py
@@ -30,7 +30,7 @@ python3 -I skills/scope-estimate/tests/test_scope_estimate.py
 python3 -I skills/upgrade-path/tests/test_upgrade_path.py
 python3 -I skills/growth-evidence/tests/test_growth_evidence.py
 python3 -I skills/client-update/tests/test_client_update.py
-python3 -I -m py_compile skills/archdocs/scripts/*.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/break-it/scripts/break-it.py skills/scope-estimate/scripts/scope-estimate.py skills/upgrade-path/scripts/upgrade-path.py skills/growth-evidence/scripts/growth-evidence.py skills/client-update/scripts/client-update.py skills/talk-deck/share_build.py
+python3 -I -m py_compile skills/arch-docs/scripts/*.py skills/doc-site/scripts/doc-site.py skills/archdocs/scripts/archdocs.py skills/docsite/scripts/docsite.py skills/takeover-audit/scripts/audit.py skills/agent-ready/scripts/agent-ready.py skills/break-it/scripts/break-it.py skills/scope-estimate/scripts/scope-estimate.py skills/upgrade-path/scripts/upgrade-path.py skills/growth-evidence/scripts/growth-evidence.py skills/client-update/scripts/client-update.py skills/talk-deck/share_build.py
 python3 -I -m json.tool .claude-plugin/plugin.json >/dev/null
 python3 -I -m json.tool .claude-plugin/marketplace.json >/dev/null
 python3 -I .github/scripts/check_content.py
@@ -43,7 +43,7 @@ Do not add third-party Python dependencies or network calls to the scripts.
 
 ## Commits
 
-Use [Conventional Commits](https://www.conventionalcommits.org): a short lowercase subject with a type such as `feat:`, `fix:` or `docs:`, and the skill name as the scope when one skill changes (`fix(archdocs): ...`). The body says why.
+Use [Conventional Commits](https://www.conventionalcommits.org): a short lowercase subject with a type such as `feat:`, `fix:` or `docs:`, and the skill name as the scope when one skill changes (`fix(arch-docs): ...`). The body says why.
 
 PRs are squash-merged, so the PR title becomes the commit on `main`. CI fails a PR whose title is not a Conventional Commit.
 

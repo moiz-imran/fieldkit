@@ -14,8 +14,8 @@ The maintainer replies within 7 days.
 
 In scope:
 
-- The scripts (`archdocs`, `docsite`, `share_build.py`) read or write files outside the folders they are given, run code from the content they read, or use the network.
-- `archdocs check` misses a secret that matches one of its built-in patterns.
+- The scripts (`arch-docs`, `doc-site`, `share_build.py`) read or write files outside the folders they are given, run code from the content they read, or use the network.
+- `arch-docs check` misses a secret that matches one of its built-in patterns.
 - `share_build.py` leaves speaker notes in the shared copy.
 - `install.sh` writes outside `~/.claude/skills/` and `~/.agents/skills/`, or replaces a real file or folder.
 - A `SKILL.md` tells an agent to send code or documents to a third party, or to post to GitHub without the user's approval.
